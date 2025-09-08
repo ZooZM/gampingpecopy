@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../accounts/presentaion/manager/accounts_cubit/accounts_cubit.dart';
+import '../../accounts/presentation/manager/accounts_cubit/accounts_cubit.dart';
 
 class AddBankAccCubit extends Cubit<AccountsState> {
   //BaseState

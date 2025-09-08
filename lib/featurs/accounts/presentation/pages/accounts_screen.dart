@@ -5,8 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../common/AppColors.dart';
 import '../../../../widgeta/custom_button.dart';
-import '../componant/account_card_item.dart';
+import '../widgets/account_card_item.dart';
 import '../manager/accounts_cubit/accounts_cubit.dart';
+
 class AccountsScreen extends StatefulWidget {
   const AccountsScreen({super.key});
 
@@ -20,9 +21,9 @@ class _AccountsScreenState extends State<AccountsScreen> {
     super.initState();
     context.read<AccountsCubit>().getAllFindByVendorOrAgent();
   }
+
   @override
   Widget build(BuildContext context) {
-
     return RefreshIndicator(
       color: Colors.white,
       onRefresh: () async {
@@ -34,76 +35,87 @@ class _AccountsScreenState extends State<AccountsScreen> {
           children: [
             _buildHeader(context),
             SizedBox(height: 10.h),
-        BlocBuilder<AccountsCubit, AccountsState>(
-          builder: (context, state) {
-            log('Current State: 2 $state');
-            if (state is AccountLoadingState  ) {
-              return const Center(child: CircularProgressIndicator(color: Colors.black,));
-            }
-            if( state is GetAllFindByVendorOrAgentError) {
-              return Center(
-                child: Column(
-                  children: [
-                  Text(
-                      state.error,
-                      style: const TextStyle(color: Colors.red),
+            BlocBuilder<AccountsCubit, AccountsState>(
+              builder: (context, state) {
+                log('Current State: 2 $state');
+                if (state is AccountLoadingState) {
+                  return const Center(
+                    child: CircularProgressIndicator(color: Colors.black),
+                  );
+                }
+                if (state is GetAllFindByVendorOrAgentError) {
+                  return Center(
+                    child: Column(
+                      children: [
+                        Text(
+                          state.error,
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            context
+                                .read<AccountsCubit>()
+                                .getAllFindByVendorOrAgent();
+                          },
+                          icon: const Icon(Icons.replay_circle_filled_rounded),
+                        ),
+                      ],
                     ),
-                    IconButton(onPressed: (){
-                      context.read<AccountsCubit>().getAllFindByVendorOrAgent();
-                    }, icon: const Icon(Icons.replay_circle_filled_rounded)),
-                  ],
-                ),
-              );
-            }
+                  );
+                }
 
-            if (state is GetAllFindByVendorOrAgentLoaded) {
-              final data = state.data;
+                if (state is GetAllFindByVendorOrAgentLoaded) {
+                  final data = state.data;
 
-              if (data.isEmpty) {
-                return const Center(
-                  child: Text(
-                    'No data available',
-                    style: TextStyle(color: Colors.black),
-                  ),
-                );
-              }
-              return Expanded(
-                child: ListView.builder(
-                  padding: EdgeInsets.zero,
-                  shrinkWrap: true,
-                  itemCount: data.length,
-                  physics: const ScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    final account = data[index];
-                    return AccountCardItem(
-                      accountModel: account,
-                      statusLive: account.status ?? 0,
+                  if (data.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'No data available',
+                        style: TextStyle(color: Colors.black),
+                      ),
                     );
-                  },
-                ),
-              );
-            }
-            return const Center(child: SizedBox());
-          },
-        ),
+                  }
+                  return Expanded(
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap: true,
+                      itemCount: data.length,
+                      physics: const ScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        final account = data[index];
+                        return AccountCardItem(
+                          accountModel: account,
+                          statusLive: account.status ?? 0,
+                        );
+                      },
+                    ),
+                  );
+                }
+                return const Center(child: SizedBox());
+              },
+            ),
             // const Expanded(child: AccountList()),
           ],
         ),
       ),
     );
   }
+
   Widget _buildHeader(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only( left: 12.0,right: 12,bottom: 12),
+      padding: const EdgeInsets.only(left: 12.0, right: 12, bottom: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.all(Radius.circular(12.sp)),
       ),
       child: Column(
         children: [
-          IconButton(onPressed: (){
-            context.read<AccountsCubit>().getAllFindByVendorOrAgent();
-          }, icon: const Icon(Icons.replay_circle_filled_rounded)),
+          IconButton(
+            onPressed: () {
+              context.read<AccountsCubit>().getAllFindByVendorOrAgent();
+            },
+            icon: const Icon(Icons.replay_circle_filled_rounded),
+          ),
           Row(
             children: [
               Expanded(
@@ -138,12 +150,18 @@ class _AccountsScreenState extends State<AccountsScreen> {
 
                           final filteredCount = selectedStatus != null
                               ? allData?.where((model) {
-                            final status = model.status.toString();
-                            if (selectedStatus == 'Live' && status == '3') return true;
-                            if (selectedStatus == 'Processing' && status == '8') return true;
-                            if (selectedStatus == 'Stop' && status != '3' && status != '8') return true;
-                            return false;
-                          }).length
+                                  final status = model.status.toString();
+                                  if (selectedStatus == 'Live' && status == '3')
+                                    return true;
+                                  if (selectedStatus == 'Processing' &&
+                                      status == '8')
+                                    return true;
+                                  if (selectedStatus == 'Stop' &&
+                                      status != '3' &&
+                                      status != '8')
+                                    return true;
+                                  return false;
+                                }).length
                               : allData?.length;
 
                           return Text(

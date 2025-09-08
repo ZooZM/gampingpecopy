@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/manager/accounts_cubit/accounts_cubit.dart';
+import 'package:gamingpe/featurs/accounts/presentation/manager/accounts_cubit/accounts_cubit.dart';
 import 'package:gamingpe/featurs/create_bank_acc/cubit/create_bank_acc_cubit.dart';
 import 'package:gamingpe/featurs/search/presentaion/manager/search_screen_cubit.dart';
 // // import '../../Scraping/cubit/web_view_cubit.dart';

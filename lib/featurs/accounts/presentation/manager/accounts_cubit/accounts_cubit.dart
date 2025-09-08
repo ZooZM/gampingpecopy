@@ -8,15 +8,14 @@ import 'package:gamingpe/widgeta/contex.dart';
 
 import '../../../../../bases/base_state/base_cubit_state.dart';
 
-
 import '../../../../create_bank_acc/data/model/craete_bank_acc_req.dart';
 import '../../../../create_bank_acc/domain/use_case/create_acc_use_case.dart';
 
 import '../../../data/models/find_by_vendor_model.dart';
 import '../../../data/models/stop_acc_res_model.dart';
 
-import '../../componant/account_added_bottom_sheet.dart';
-import '../../componant/add_account_bottom_sheet.dart';
+import '../../widgets/account_added_bottom_sheet.dart';
+import '../../widgets/add_account_bottom_sheet.dart';
 
 import '../../domain/model/stop_req_model.dart';
 import '../../domain/use_case/stop_use_case.dart';
@@ -30,10 +29,10 @@ class AccountsCubit extends Cubit<AccountsState> {
   final UpdateBankAccUseCase updateBankAccUseCase;
 
   AccountsCubit(
-      this.getAllFindByVendorOrAgentUseCase,
-      this.stopUseCase,
-      this.updateBankAccUseCase,
-      ) : super(AccountsInitial()) {
+    this.getAllFindByVendorOrAgentUseCase,
+    this.stopUseCase,
+    this.updateBankAccUseCase,
+  ) : super(AccountsInitial()) {
     deleteQrCode();
     getAllFindByVendorOrAgent();
     print(' State -- $state');
@@ -71,10 +70,7 @@ class AccountsCubit extends Cubit<AccountsState> {
       if (result.type == ResultType.Barcode) {
         qrData = result.rawContent;
         qrList ??= [];
-        qrList!.add(Qr(
-          name: "QR ${qrList!.length}",
-          url: result.rawContent,
-        ));
+        qrList!.add(Qr(name: "QR ${qrList!.length}", url: result.rawContent));
 
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -84,9 +80,9 @@ class AccountsCubit extends Cubit<AccountsState> {
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
 
@@ -100,25 +96,15 @@ class AccountsCubit extends Cubit<AccountsState> {
     return list.map((qr) => qr.toJson()).toList();
   }
 
-
-  GetFindByVendorOrAgentModel ? getFindByVendorOrAgentMode ;
-  Future<void> updateBankData(id,{
-    required List<Qr> qrs,
-  })async{
-    final createBankAccountReq = CreateBankAccountReq(
-            qrList: qrs,
-            bankId: id,
-          );
+  GetFindByVendorOrAgentModel? getFindByVendorOrAgentMode;
+  Future<void> updateBankData(id, {required List<Qr> qrs}) async {
+    final createBankAccountReq = CreateBankAccountReq(qrList: qrs, bankId: id);
     //UpdateBankStateLoading
-    emit(UpdateBankStateLoading(
-      accountNumbers: const [],
-      selectedAccount: '',
-    ));
+    emit(UpdateBankStateLoading(accountNumbers: const [], selectedAccount: ''));
     final res = await updateBankAccUseCase.call(req: createBankAccountReq);
     print('________ $res _________ ');
     res.whenOrNull(
       success: (data) async {
-
         moveBack(ConText.context!);
         await getAllFindByVendorOrAgent();
       },
@@ -126,9 +112,6 @@ class AccountsCubit extends Cubit<AccountsState> {
         emit(GetAllFindByVendorOrAgentError(error: message));
       },
     );
-
-
-
   }
   // Future<void> updateBankData(
   //     id, {
@@ -173,7 +156,7 @@ class AccountsCubit extends Cubit<AccountsState> {
     selectedStatus = null;
     emit(AccountLoadingState());
     final result = await getAllFindByVendorOrAgentUseCase();
-     if (isClosed) return;
+    if (isClosed) return;
 
     result.whenOrNull(
       success: (data) {
@@ -228,7 +211,8 @@ class AccountsCubit extends Cubit<AccountsState> {
         print('status@ : $status');
         if (selectedStatus == 'Live' && status == '3') return true;
         if (selectedStatus == 'Processing' && status == '8') return true;
-        if (selectedStatus == 'Stop' && status != '3' && status != '8') return true;
+        if (selectedStatus == 'Stop' && status != '3' && status != '8')
+          return true;
         return false;
       }).toList();
 
@@ -245,7 +229,7 @@ class AccountsCubit extends Cubit<AccountsState> {
 
   void validateNote(GetFindByVendorOrAgentModel model) {
     if (noteFormKey.currentState!.validate()) {
-       submitNote(model);
+      submitNote(model);
     } else {
       emit(ValidateFormError(errorMessage: 'Error Note '));
     }
@@ -260,19 +244,23 @@ class AccountsCubit extends Cubit<AccountsState> {
     await stopBankStatus(model, note);
     if (isClosed) return;
     moveBack(ConText.context!);
-
   }
 
   StopAccResModel? stopAccResModel;
 
-  Future<void> stopBankStatus(GetFindByVendorOrAgentModel model, String note) async {
+  Future<void> stopBankStatus(
+    GetFindByVendorOrAgentModel model,
+    String note,
+  ) async {
     try {
       emit(StopAccountLoadingState());
 
       final StopAccountStatusReq stopAccountStatusReq = StopAccountStatusReq(
         isActive: model.displayStopButtonBasedOnStatus ? false : true,
         name: model.name ?? ' ',
-        remark: model.displayStopButtonBasedOnStatus ? '$note ' : "The vendor made it live.",
+        remark: model.displayStopButtonBasedOnStatus
+            ? '$note '
+            : "The vendor made it live.",
         status: model.displayStopButtonBasedOnStatus ? 4 : 3,
         channel: model.channel,
         bankName: model.bankId.name,
@@ -283,7 +271,10 @@ class AccountsCubit extends Cubit<AccountsState> {
         freezeAmount: '',
       );
 
-      final result = await stopUseCase.call(id: model.id, stopAccountStatusReq: stopAccountStatusReq);
+      final result = await stopUseCase.call(
+        id: model.id,
+        stopAccountStatusReq: stopAccountStatusReq,
+      );
 
       result.whenOrNull(
         success: (data) async {

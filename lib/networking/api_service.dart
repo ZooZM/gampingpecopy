@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:gamingpe/featurs/Bank_accounts_limited_access/data/models/bank_account.dart';
 import 'package:gamingpe/featurs/accounts/data/models/find_by_vendor_model.dart';
 import 'package:gamingpe/featurs/accounts/data/models/stop_acc_res_model.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/domain/model/stop_req_model.dart';
+import 'package:gamingpe/featurs/accounts/presentation/domain/model/stop_req_model.dart';
 import 'package:gamingpe/featurs/auth/domain/entities/user_entity.dart';
 import 'package:gamingpe/featurs/complaint/data/model/add_complain_req.dart';
 import 'package:gamingpe/featurs/complaint/data/model/complaint_bank_acc_model.dart';

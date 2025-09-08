@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gamingpe/featurs/create_bank_acc/cubit/add_bank_acc_cubit.dart';
 
-import '../../accounts/presentaion/manager/accounts_cubit/accounts_cubit.dart';
+import '../../accounts/presentation/manager/accounts_cubit/accounts_cubit.dart';
 import '../cubit/drop_down/drop_down_cubit.dart';
 import '../widget/custom_drop_down.dart';
 import '../widget/custom_text_field.dart';

@@ -7,10 +7,10 @@ import 'package:gamingpe/featurs/Bank_accounts_limited_access/data/data_sources/
 import 'package:gamingpe/featurs/Bank_accounts_limited_access/data/repositories/repo_imp.dart';
 import 'package:gamingpe/featurs/Bank_accounts_limited_access/domain/repositories/bank_acc_limit.dart';
 import 'package:gamingpe/featurs/Bank_accounts_limited_access/presentation/controller/bank_accounts_cubit.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/domain/use_case/stop_use_case.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/manager/accounts_cubit/accounts_cubit.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/manager/agent_cubit/agent_cubit.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/manager/banks_names/banks_names_cubit.dart';
+import 'package:gamingpe/featurs/accounts/presentation/domain/use_case/stop_use_case.dart';
+import 'package:gamingpe/featurs/accounts/presentation/manager/accounts_cubit/accounts_cubit.dart';
+import 'package:gamingpe/featurs/accounts/presentation/manager/agent_cubit/agent_cubit.dart';
+import 'package:gamingpe/featurs/accounts/presentation/manager/banks_names/banks_names_cubit.dart';
 import 'package:gamingpe/featurs/complaint/data/data_source/complaint_data_source.dart';
 import 'package:gamingpe/featurs/complaint/data/model/complaint_model.dart';
 import 'package:gamingpe/featurs/complaint/data/repo/com_repo_imp.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/pages/accounts_screen.dart';
+import 'package:gamingpe/featurs/accounts/presentation/pages/accounts_screen.dart';
 import 'package:gamingpe/featurs/home/presentation/widgets/home_upper_widget.dart';
 import 'package:gamingpe/featurs/profile/data/model/options_list_model.dart';
 import 'package:gamingpe/localization/change_language.dart';

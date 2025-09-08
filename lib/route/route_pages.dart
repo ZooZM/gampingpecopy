@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/manager/accounts_cubit/accounts_cubit.dart';
-import 'package:gamingpe/featurs/accounts/presentaion/pages/accounts_screen.dart';
+import 'package:gamingpe/featurs/accounts/presentation/manager/accounts_cubit/accounts_cubit.dart';
+import 'package:gamingpe/featurs/accounts/presentation/pages/accounts_screen.dart';
 import 'package:gamingpe/featurs/auth/domain/entities/user_entity.dart';
 import 'package:gamingpe/featurs/complaint/presentation/manager/complaint_cubit.dart';
 import 'package:gamingpe/featurs/complaint/presentation/pages/screen/add_complaint_screen.dart';
