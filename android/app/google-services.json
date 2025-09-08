@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "385611329343",
+    "project_id": "gamingpe-4a0ce",
+    "storage_bucket": "gamingpe-4a0ce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:385611329343:android:94d62c99eadbf17775ad8a",
+        "android_client_info": {
+          "package_name": "com.example.gamingpe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlijn426Z75ZzGyXf31THdtRd3JvaHGhc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
