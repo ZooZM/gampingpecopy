@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../data/model/craete_bank_acc_req.dart';
 
-
-
 class AddDetailsDialog extends StatefulWidget {
   final Function(List<KeyValue>) onSubmit;
   final List<KeyValue> initialData;
 
-  const AddDetailsDialog({super.key, required this.onSubmit, required this.initialData});
+  const AddDetailsDialog({
+    super.key,
+    required this.onSubmit,
+    required this.initialData,
+  });
 
   @override
   _AddDetailsDialogState createState() => _AddDetailsDialogState();
@@ -23,14 +25,17 @@ class _AddDetailsDialogState extends State<AddDetailsDialog> {
 
     _textFields = widget.initialData.isNotEmpty
         ? widget.initialData.map((kv) {
-      return {
-        "field1": TextEditingController(text: kv.key),
-        "field2": TextEditingController(text: kv.value),
-      };
-    }).toList()
+            return {
+              "field1": TextEditingController(text: kv.key),
+              "field2": TextEditingController(text: kv.value),
+            };
+          }).toList()
         : [
-      {"field1": TextEditingController(), "field2": TextEditingController()}
-    ];
+            {
+              "field1": TextEditingController(),
+              "field2": TextEditingController(),
+            },
+          ];
   }
 
   void _addRow() {
@@ -41,6 +46,7 @@ class _AddDetailsDialogState extends State<AddDetailsDialog> {
       });
     });
   }
+
   _deleteRow(int index) {
     setState(() {
       _textFields.removeAt(index);
@@ -56,14 +62,17 @@ class _AddDetailsDialogState extends State<AddDetailsDialog> {
   void _submit() {
     List<KeyValue> keyValueList = _textFields
         .map((controllers) {
-      String? key = controllers["field1"]?.text.trim();
-      String? value = controllers["field2"]?.text.trim();
+          String? key = controllers["field1"]?.text.trim();
+          String? value = controllers["field2"]?.text.trim();
 
-      if (key != null && key.isNotEmpty && value != null && value.isNotEmpty) {
-        return KeyValue(key: key, value: value);
-      }
-      return null;
-    })
+          if (key != null &&
+              key.isNotEmpty &&
+              value != null &&
+              value.isNotEmpty) {
+            return KeyValue(key: key, value: value);
+          }
+          return null;
+        })
         .where((item) => item != null)
         .cast<KeyValue>()
         .toList();
@@ -110,15 +119,22 @@ class _AddDetailsDialogState extends State<AddDetailsDialog> {
                       style: const TextStyle(color: Colors.black),
                       decoration: InputDecoration(
                         border: _textFields[index]["field1"]!.text.isEmpty
-                            ? const OutlineInputBorder(borderSide: BorderSide(color: Colors.black))
-                            : const OutlineInputBorder(borderSide: BorderSide(color: Colors.red)),
-                        disabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.black)),
-                        enabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.black)),
+                            ? const OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.black),
+                              )
+                            : const OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.red),
+                              ),
+                        disabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                        enabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
                         labelText: "Key ${index + 1}",
                         hintText: "Enter key",
                       ),
                     ),
-
                   ),
                   const SizedBox(width: 5),
                   Expanded(
@@ -128,10 +144,18 @@ class _AddDetailsDialogState extends State<AddDetailsDialog> {
 
                       decoration: InputDecoration(
                         border: _textFields[index]["field2"]!.text.isEmpty
-                            ? const OutlineInputBorder(borderSide: BorderSide(color: Colors.black))
-                            : const OutlineInputBorder(borderSide: BorderSide(color: Colors.red)),
-                        disabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.black)),
-                        enabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.black)),
+                            ? const OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.black),
+                              )
+                            : const OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.red),
+                              ),
+                        disabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                        enabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
                         labelText: "Key ${index + 1}",
                         hintText: "Enter key",
                       ),
@@ -140,21 +164,8 @@ class _AddDetailsDialogState extends State<AddDetailsDialog> {
                   const SizedBox(width: 5),
                   if (_textFields.length > 1)
                     InkWell(
-                      child:   const Icon(Icons.remove_circle, color: Colors.red),
-                      onTap: ()=>_deleteRow(index),
-                      // onTap: () {
-                      //     _textFields[index]["field1"]?.dispose();
-                      //     _textFields[index]["field2"]?.dispose();
-                      //     _textFields.removeAt(index);
-                      //     setState(() {  });
-
-                      // },
-
-                      // onTap: () {
-                      //   setState(() {
-                      //     _textFields.removeAt(index);
-                      //   });
-                      // },
+                      child: const Icon(Icons.remove_circle, color: Colors.red),
+                      onTap: () => _deleteRow(index),
                     ),
                 ],
               ),
@@ -165,15 +176,9 @@ class _AddDetailsDialogState extends State<AddDetailsDialog> {
       actions: [
         ElevatedButton(
           onPressed: _submit,
-          child: const Text(
-            'Submit',
-            style: TextStyle(color: Colors.white),
-          ),
+          child: const Text('Submit', style: TextStyle(color: Colors.white)),
         ),
-        TextButton(
-          onPressed: _addRow,
-          child: const Text('Add +'),
-        ),
+        TextButton(onPressed: _addRow, child: const Text('Add +')),
       ],
     );
   }

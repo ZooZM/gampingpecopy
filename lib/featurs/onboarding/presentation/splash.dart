@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../common/AppColors.dart';
 import '../../../injection_contanier.dart';
 import '../controller/cubit/on_boarding_controller_cubit.dart';
-// import 'package:shorebird/shorebird.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -20,9 +19,11 @@ class SplashScreen extends StatelessWidget {
           builder: (context, state) {
             final cubit = OnBoardingControllerCubit.get(context);
 
-            // if (state is GetAppVersionSuccess || state is GetAppVersionFromBESuccess || state is SuccessState) {
-            cubit.checkVersion();
-            // }
+            if (state is GetAppVersionSuccess ||
+                state is GetAppVersionFromBESuccess ||
+                state is SuccessState) {
+              cubit.checkVersion();
+            }
 
             return Center(
               child: Column(

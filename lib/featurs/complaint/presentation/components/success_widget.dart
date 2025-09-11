@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -21,18 +18,14 @@ class SuccessWidget extends StatelessWidget {
           height: 100,
           width: 100,
         ),
-        // AppDimensions.space(Dimensions.px1).sBW,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 5),
-          child: Text(
-            label!,
-          ),
+          child: Text(label!),
         ),
       ],
     );
   }
 }
-
 
 class CommonAssetSvgImageWidget extends StatelessWidget {
   final String? name;
@@ -60,21 +53,21 @@ class CommonAssetSvgImageWidget extends StatelessWidget {
 
     return isSvg
         ? SvgPicture.asset(
-      "assets/svgs/$name",
-      height: height,
-      width: width,
-      fit: imageBoxFit ?? BoxFit.contain,
-      colorFilter: color != null
-          ? ColorFilter.mode(color!, BlendMode.srcIn)
-          : null,
-    )
+            "assets/svgs/$name",
+            height: height,
+            width: width,
+            fit: imageBoxFit ?? BoxFit.contain,
+            colorFilter: color != null
+                ? ColorFilter.mode(color!, BlendMode.srcIn)
+                : null,
+          )
         : Image.asset(
-      "$name",
-      height: height,
-      width: width,
-      fit: imageBoxFit ?? BoxFit.contain,
-      colorBlendMode: color != null ? BlendMode.srcIn : null,
-      color: color,
-    );
+            "$name",
+            height: height,
+            width: width,
+            fit: imageBoxFit ?? BoxFit.contain,
+            colorBlendMode: color != null ? BlendMode.srcIn : null,
+            color: color,
+          );
   }
 }

@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -70,19 +69,15 @@ class AccountDetailsScreen extends StatelessWidget {
                     _buildAccountInfoRow(
                       context,
                       label: 'A/C Name:',
-                      value: accountModel.name ?? '',
+                      value: accountModel.name,
                       status: statusLive,
                     ),
                     SizedBox(height: 5.h),
-                    _buildRichText(
-                      'A/C No. :',
-                      accountModel.number ?? '',
-                      context,
-                    ),
+                    _buildRichText('A/C No. :', accountModel.number, context),
                     SizedBox(height: 5.h),
                     _buildRichText(
                       'Bank Name:',
-                      accountModel.bankId.name ?? '',
+                      accountModel.bankId.name,
                       context,
                     ),
                     SizedBox(height: 5.h),
@@ -92,34 +87,30 @@ class AccountDetailsScreen extends StatelessWidget {
                       context,
                     ),
                     SizedBox(height: 5.h),
-                    _buildRichText(
-                      'Login ID :',
-                      accountModel.loginId ?? 'N/A',
-                      context,
-                    ),
+                    _buildRichText('Login ID :', accountModel.loginId, context),
                     SizedBox(height: 5.h),
                     _buildRichText(
                       'Username :',
-                      accountModel.username ?? 'N/A',
+                      accountModel.username,
                       context,
                     ),
                     SizedBox(height: 5.h),
                     _buildRichText(
                       'Password :',
-                      accountModel.password ?? 'N/A',
+                      accountModel.password,
                       context,
                     ),
                     SizedBox(height: 5.h),
                     _buildRichText(
                       'Trxn Password :',
-                      accountModel.trxnPassword ?? 'N/A',
+                      accountModel.trxnPassword,
                       context,
                     ),
                     SizedBox(height: 5.h),
                     SizedBox(height: 5.h),
                     _buildRichText(
                       'IFSC Code :',
-                      accountModel.ifscCode ?? 'N/A',
+                      accountModel.ifscCode,
                       context,
                     ),
                     SizedBox(height: 5.h),
@@ -140,7 +131,7 @@ class AccountDetailsScreen extends StatelessWidget {
                               );
                             },
                             child: QrImageView(
-                              data: accountModel.qrsList[index].url ?? '',
+                              data: accountModel.qrsList[index].url,
                               version: QrVersions.auto,
                               size: 90.0.sp,
                               gapless: false,
@@ -257,7 +248,7 @@ class AccountDetailsScreen extends StatelessWidget {
                         alignment: Alignment.topRight,
                         children: [
                           QrImageView(
-                            data: qrList[index].url ?? '',
+                            data: qrList[index].url,
                             version: QrVersions.auto,
                             size: 90.0.sp,
                             gapless: false,

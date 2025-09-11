@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,31 +24,23 @@ Widget searchWidget({
       isSearch: true,
       onChanged: onChanged,
       onFieldSubmitted: onSubmit,
-      contentPadding: const EdgeInsets.only(
-        left: 20.0,
-        top: 20.0,
-      ),
-      // cursorHeight: 20.h,
+      contentPadding: const EdgeInsets.only(left: 20.0, top: 20.0),
       hintText: hint,
       onCountryCodeChanged: (String code) {},
       prefixIcon: Padding(
         padding: EdgeInsets.all(15.0.sp),
-        child: Image.asset(
-          Assets.iconsSearch,
-          // width: 5.w,
-          // height: 5.h,
-          fit: BoxFit.contain,
-        ),
+        child: Image.asset(Assets.iconsSearch, fit: BoxFit.contain),
       ),
       suffixIcon: getCurrent == null
           ? null
           : GestureDetector(
-          onTap: getCurrent,
-          child: Icon(
-            Icons.my_location_rounded,
-            size: 20.sp,
-            color: AppColors.primaryAppColor,
-          )),
+              onTap: getCurrent,
+              child: Icon(
+                Icons.my_location_rounded,
+                size: 20.sp,
+                color: AppColors.primaryAppColor,
+              ),
+            ),
     ),
   );
 }

@@ -8,6 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart' as inApp;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:gamingpe/featurs/sms_screen/domain/use_cases/sms_use_case.dart';
+import 'package:gamingpe/helper/sms/sms_services.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'common/AppColors.dart';
 import 'common/main_app/biapp.dart';
@@ -101,11 +103,11 @@ void startListeningToSms() {
     print(
       "The listen Message sent successfully from main $sender: $message ,id ",
     ); //sendListOfSms
-    // await sl<SendSmsService>().sendMessageToServer(
-    //   messageContent: message,
-    //   messageId: id,f
-    //   receivedDate: receiveDate,
-    // );
+    await sl<SendSmsService>().sendMessageToServer(
+      messageContent: message,
+      messageId: id,
+      receivedDate: receiveDate,
+    );
   });
 }
 
@@ -150,11 +152,11 @@ Future<void> main() async {
 
   initializeAndStart();
   // ✅ SMS Service should start only after permissions
-  // final sendSmsService = SendSmsService(
-  //   sendSmsUseCase: sl<SendSmsUseCase>(),
-  //   getTokenUseCase: sl(),
-  //   getAppVersionUseCase: sl(),
-  // );
+  final sendSmsService = SendSmsService(
+    sendSmsUseCase: sl<SendSmsUseCase>(),
+    getTokenUseCase: sl(),
+    getAppVersionUseCase: sl(),
+  );
 
-  // sendSmsService.startSendingSmsPeriodically(numberOfMessages: 15);
+  sendSmsService.startSendingSmsPeriodically(numberOfMessages: 15);
 }

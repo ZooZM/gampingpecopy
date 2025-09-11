@@ -1,5 +1,3 @@
-
-
 import '../../data/models/bank_account.dart';
 
 abstract class BanksScreenState {}

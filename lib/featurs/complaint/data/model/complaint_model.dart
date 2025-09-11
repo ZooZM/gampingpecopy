@@ -1,29 +1,21 @@
-
 import 'package:easy_localization/easy_localization.dart';
- import '../../../../bases/pagination/model/pagination_api_model.dart';
+import '../../../../bases/pagination/model/pagination_api_model.dart';
 
-class ComplaintModel  {
-// class ComplaintModel extends BaseResModel<List<Complaint>> {
+class ComplaintModel {
   final List<Complaint>? _data;
   final int? status;
   final String? message;
   final PaginationApiModel? meta;
 
+  ComplaintModel(this._data, {this.status, this.message, this.meta});
 
-  ComplaintModel(
-      this._data, {
-        this.status,
-        this.message,
-        this.meta,
-      });
-
-  @override
   List<Complaint>? get data => _data;
 
   factory ComplaintModel.fromJson(Map<String, dynamic> json) {
     final List<dynamic>? items = json['data'];
-    final List<Complaint>? complaints =
-    items?.map((e) => Complaint.fromJson(e)).toList();
+    final List<Complaint>? complaints = items
+        ?.map((e) => Complaint.fromJson(e))
+        .toList();
 
     final PaginationApiModel paginationMeta = PaginationApiModel.fromJson({
       'total': json['total'],
@@ -35,21 +27,21 @@ class ComplaintModel  {
       complaints,
       message: json['message'] as String?,
       status: json['code'] as int?,
-      meta: paginationMeta
-
+      meta: paginationMeta,
     );
-
   }
   String printAllData() {
     final buffer = StringBuffer()
       ..writeln('Status: $status')
       ..writeln('Message: $message');
     if (meta != null) {
-      buffer.writeln('Total: ${meta!.total}, Pages: ${meta!.pages}, Current Page: ${meta!.currentPage}');
+      buffer.writeln(
+        'Total: ${meta!.total}, Pages: ${meta!.pages}, Current Page: ${meta!.currentPage}',
+      );
     }
-    if (_data != null && _data!.isNotEmpty) {
+    if (_data != null && _data.isNotEmpty) {
       buffer.writeln('Complaints:');
-      for (var complaint in _data!) {
+      for (var complaint in _data) {
         buffer.writeln(complaint); // assumes Complaint.toString() is meaningful
       }
     } else {
@@ -58,7 +50,6 @@ class ComplaintModel  {
     return buffer.toString();
   }
 
-  @override
   int get statusNumber => throw UnimplementedError();
 }
 
@@ -115,22 +106,13 @@ class CreatedBy {
   final String id;
   final String username;
 
-  CreatedBy({
-    required this.id,
-    required this.username,
-  });
+  CreatedBy({required this.id, required this.username});
 
   factory CreatedBy.fromJson(Map<String, dynamic> json) {
-    return CreatedBy(
-      id: json['_id'],
-      username: json['username'],
-    );
+    return CreatedBy(id: json['_id'], username: json['username']);
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      '_id': id,
-      'username': username,
-    };
+    return {'_id': id, 'username': username};
   }
 }

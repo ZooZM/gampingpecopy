@@ -1,7 +1,3 @@
-//
-//
-//
-//
 class StopAccountStatusReq {
   final bool isActive;
   final String name;
@@ -61,4 +57,3 @@ class StopAccountStatusReq {
     };
   }
 }
-

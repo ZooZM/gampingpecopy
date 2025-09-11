@@ -17,7 +17,7 @@ import '../../../data/models/stop_acc_res_model.dart';
 import '../../widgets/account_added_bottom_sheet.dart';
 import '../../widgets/add_account_bottom_sheet.dart';
 
-import '../../domain/model/stop_req_model.dart';
+import '../../domain/entities/stop_req_model.dart';
 import '../../domain/use_case/stop_use_case.dart';
 
 part 'accounts_state.dart';
@@ -113,43 +113,6 @@ class AccountsCubit extends Cubit<AccountsState> {
       },
     );
   }
-  // Future<void> updateBankData(
-  //     id, {
-  //       required BuildContext context,
-  //       required List<Qr> qrList,
-  //     }) async {
-  //   try {
-  //     print('Final QR list to backend: ${qrList.map((e) => e.toJson()).toList()}');
-  //
-  //     final createBankAccountReq = CreateBankAccountReq(
-  //       qrList: qrList,
-  //       bankId: id,
-  //     );
-  //
-  //     final res = await updateBankAccUseCase.call(req: createBankAccountReq);
-  //
-  //     res.whenOrNull(
-  //       success: (data) {
-  //         print('Update Bank Data Success: $data');
-  //         // Seems like you wanted to call stopBankStatus with something here but it's incomplete
-  //         // I kept your call with placeholders — please fix as needed:
-  //         // sl<AccountsCubit>().stopBankStatus( getFindByVendorOrAgentMode , '');
-  //       },
-  //       error: (message, errorList) {
-  //         showOneContextSnackBar(context, 'Error: $message');
-  //         if (!isClosed) {
-  //           emit(GetAllFindByVendorOrAgentError(error: message));
-  //         }
-  //       },
-  //     );
-  //   } catch (e) {
-  //     log('error: $e');
-  //     showOneContextSnackBar(context, 'Error: $e');
-  //     if (!isClosed) {
-  //       emit(GetAllFindByVendorOrAgentError(error: e.toString()));
-  //     }
-  //   }
-  // }
 
   Future<void> getAllFindByVendorOrAgent() async {
     statusList.clear();
@@ -257,7 +220,7 @@ class AccountsCubit extends Cubit<AccountsState> {
 
       final StopAccountStatusReq stopAccountStatusReq = StopAccountStatusReq(
         isActive: model.displayStopButtonBasedOnStatus ? false : true,
-        name: model.name ?? ' ',
+        name: model.name,
         remark: model.displayStopButtonBasedOnStatus
             ? '$note '
             : "The vendor made it live.",

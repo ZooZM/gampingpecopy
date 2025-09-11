@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gamingpe/featurs/accounts/data/models/find_by_vendor_model.dart';
 import 'package:gamingpe/featurs/accounts/presentation/manager/accounts_cubit/accounts_cubit.dart';
+import 'package:gamingpe/featurs/accounts/presentation/pages/account_details_screen.dart';
 import 'package:gamingpe/featurs/accounts/presentation/pages/accounts_screen.dart';
 import 'package:gamingpe/featurs/auth/domain/entities/user_entity.dart';
 import 'package:gamingpe/featurs/complaint/presentation/manager/complaint_cubit.dart';
@@ -66,7 +68,7 @@ class AppRouteManger {
           BlocProvider(
             create: (context) => OnBoardingControllerCubit(
               getTokenUseCase: sl(),
-              // sendSmsService: sl(),
+              sendSmsService: sl(),
               getAppVersionUseCase: sl(),
               getAppVersionFromDBUseCase: sl(),
             ),
@@ -78,7 +80,7 @@ class AppRouteManger {
           BlocProvider(
             create: (context) => OnBoardingControllerCubit(
               getTokenUseCase: sl(),
-              // sendSmsService: sl(),
+              sendSmsService: sl(),
               getAppVersionUseCase: sl(),
               getAppVersionFromDBUseCase: sl(),
             ),
@@ -130,16 +132,8 @@ class AppRouteManger {
       case AppPaths.loginScreen:
         return _materialRoute(
           BlocProvider(
-            create: (context) => LoginCubit(
-              sl(),
-              sl(),
-              sl(),
-              sl(),
-              sl(),
-              sl(),
-              sl(),
-              // sl()
-            ),
+            create: (context) =>
+                LoginCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()),
             child: const LoginScreen(),
           ),
         );
@@ -166,18 +160,19 @@ class AppRouteManger {
             child: const ComplaintListScreen(),
           ),
         );
-      // case AppPaths.detailsScreen:
-      //   var args = settings.arguments as Map<String, dynamic>? ?? {};
-      //   return _materialRoute(
-      //     BlocProvider(
-      //       create: (context) => AccountsCubit(sl(),sl(),sl()),
-      //       child: AccountDetailsScreen(
-      //         accountModel: args['accountModel'] as GetFindByVendorOrAgentModel? ??
-      //             sl<GetFindByVendorOrAgentModel>(),
-      //         statusLive: args['statusLive'] as int? ?? 0,
-      //       ),
-      //     ),
-      //   );
+      case AppPaths.detailsScreen:
+        var args = settings.arguments as Map<String, dynamic>? ?? {};
+        return _materialRoute(
+          BlocProvider(
+            create: (context) => AccountsCubit(sl(), sl(), sl()),
+            child: AccountDetailsScreen(
+              accountModel:
+                  args['accountModel'] as GetFindByVendorOrAgentModel? ??
+                  sl<GetFindByVendorOrAgentModel>(),
+              statusLive: args['statusLive'] as int? ?? 0,
+            ),
+          ),
+        );
       case AppPaths.accountsScreen:
         return _materialRoute(
           BlocProvider(

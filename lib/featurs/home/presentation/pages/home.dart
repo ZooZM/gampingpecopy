@@ -3,14 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gamingpe/common/AppColors.dart';
 import 'package:gamingpe/featurs/home/presentation/widgets/home_app_bar.dart';
-// import 'package:gamingpe/featurs/profile/presentaion/pages/profile_screen.dart';
+import 'package:gamingpe/featurs/sms_screen/presentation/sms_from_native.dart';
 import 'package:gamingpe/localization/change_language.dart';
 import '../../../../core/util/app_consts.dart';
 import '../../../../data.dart';
 import '../../../../generated/assets.dart';
 import '../../../../main.dart';
 import '../../../../widgeta/custom_botto0m_nav_bar.dart';
-// import '../../../sms_screen/presentation/sms_from_native.dart';
 import '../manager/home_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -64,11 +63,12 @@ class Home extends StatelessWidget {
                       backgroundColor: AppColors.primaryAppColor,
                       child: const Icon(Icons.message, color: Colors.white),
                       onPressed: () {
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //       builder: (context) => SMSListScreen()),
-                        // );
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SMSListScreen(),
+                          ),
+                        );
                       },
                     )
                   : const SizedBox(),

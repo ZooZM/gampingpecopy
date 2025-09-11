@@ -1,4 +1,3 @@
-
 class ComplaintBankAccount {
   final String id;
   final String name;
@@ -46,16 +45,10 @@ class ComplaintBank {
   ComplaintBank({required this.id, required this.name});
 
   factory ComplaintBank.fromJson(Map<String, dynamic> json) {
-    return ComplaintBank(
-      id: json['_id'],
-      name: json['name'],
-    );
+    return ComplaintBank(id: json['_id'], name: json['name']);
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      '_id': id,
-      'name': name,
-    };
+    return {'_id': id, 'name': name};
   }
 }

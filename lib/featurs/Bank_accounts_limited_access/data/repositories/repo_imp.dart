@@ -1,5 +1,5 @@
 import 'package:gamingpe/featurs/accounts/data/models/find_by_vendor_model.dart';
-import 'package:gamingpe/featurs/accounts/presentation/domain/model/stop_req_model.dart';
+import 'package:gamingpe/featurs/accounts/presentation/domain/entities/stop_req_model.dart';
 import 'package:gamingpe/featurs/create_bank_acc/data/model/bank_name_model.dart';
 
 import '../../../../networking/network_state.dart';

@@ -14,12 +14,10 @@ part 'search_screen_state.dart';
 class SearchScreenCubit extends Cubit<SearchScreenState> {
   //selectedItem
   final SearchScreenUseCase _screenUseCase;
-  // final SendSmsService sendSmsService;
+  final SendSmsService sendSmsService;
 
-  SearchScreenCubit(
-    this._screenUseCase,
-    // this .sendSmsService
-  ) : super(SearchScreenInitial());
+  SearchScreenCubit(this._screenUseCase, this.sendSmsService)
+    : super(SearchScreenInitial());
 
   @override
   close() async {
@@ -50,7 +48,7 @@ class SearchScreenCubit extends Cubit<SearchScreenState> {
     var result = await _screenUseCase(searchTerm);
     result.whenOrNull(
       success: (data) {
-        searchResultsFrom = data ?? [];
+        searchResultsFrom = data;
       },
       error: (error, sresult) {
         emit(SearchingSuggestionErrorState(error.toString()));
@@ -89,31 +87,6 @@ class SearchScreenCubit extends Cubit<SearchScreenState> {
   List<Map<String, dynamic>> smsSearchResults = [];
   bool isSmsLoaded = false;
 
-  // Future<void> sendListOfSms(List<Map<String, dynamic>> smsList) async {
-  //   if (smsList.isEmpty) {
-  //     print('❌ No SMS to send.');
-  //     emit(SearchingSuggestionErrorState('No SMS to send'));
-  //     return;
-  //   }
-  //
-  //   isDataLoading = true;
-  //   emit(LoadingSearchingSuggestion());
-  //
-  //   try {
-  //     print('📤 Sending list of SMS (${smsList.length})');
-  //     await sendSmsService.sendListOfSms(smsList); // Make sure `smsService` is accessible
-  //     print('✅ SMS sent successfully');
-  //     emit(SendSuccessState()); // or a success state if you have one
-  //   } catch (e, stacktrace) {
-  //     print('❌ Failed to send SMS: $e');
-  //     print(stacktrace);
-  //     emit(SearchingSuggestionErrorState('Failed to send SMS'));
-  //   } finally {
-  //     isDataLoading = false;
-  //     emit(SendSuccessState()); // or a success state if you have one
-  //   }
-  // }
-
   Future<void> sendListOfSms(
     List<Map<String, dynamic>> smsList, {
     required context,
@@ -129,7 +102,7 @@ class SearchScreenCubit extends Cubit<SearchScreenState> {
 
     try {
       print('📤 Sending list of SMS (${smsList.length})');
-      // await sendSmsService.sendListOfSms(smsList);
+      await sendSmsService.sendListOfSms(smsList);
       print('✅ SMS sent successfully');
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -176,8 +149,12 @@ class SearchScreenCubit extends Cubit<SearchScreenState> {
         // ✅ Only fetch once
         if (!isSmsLoaded) {
           try {
-            // fullSmsList = await sendSmsService.fetchSMSList(numberOfMessages: 1000);
-            // fullSmsList = await sendSmsService.fetchSMSList(numberOfMessages: 600);
+            fullSmsList = await sendSmsService.fetchSMSList(
+              numberOfMessages: 1000,
+            );
+            fullSmsList = await sendSmsService.fetchSMSList(
+              numberOfMessages: 600,
+            );
             isSmsLoaded = true;
             print("✅ Fetched ${fullSmsList.length} SMS");
           } catch (e) {

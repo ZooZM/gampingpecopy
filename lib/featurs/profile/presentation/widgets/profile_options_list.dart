@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gamingpe/featurs/accounts/presentation/manager/accounts_cubit/accounts_cubit.dart';
 
 import '../../../../core/util/app_consts.dart';
 import '../../../../core/util/app_strings.dart';
 import '../../../../injection_contanier.dart';
 import '../../../../route/paths.dart';
-// import '../../../accounts/presentaion/manager/accounts_cubit/accounts_cubit.dart';
 import '../../data/model/options_list_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -105,7 +105,7 @@ void logout(BuildContext context) async {
   print('The token is removed: ${prefs.getString(AppStrings.tokenKey)}');
 
   // Close all Cubits and reset state
-  // sl<AccountsCubit>().reset();
+  sl<AccountsCubit>().reset();
 
   init();
   Navigator.pushNamedAndRemoveUntil(context, AppPaths.splash, (route) => false);

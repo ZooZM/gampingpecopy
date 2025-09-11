@@ -7,7 +7,6 @@ import 'package:gamingpe/featurs/profile/presentation/widgets/user_avatar.dart';
 import '../../../../common/AppColors.dart';
 import '../../../../core/util/app_consts.dart';
 import '../../../../widgeta/custom_button.dart';
-// import '../../../create_agent/presentation/componant/show_bottom_sheet.dart';
 import '../manager/profile_cubit/profile_cubit.dart';
 
 class TopProfilePart extends StatelessWidget {
@@ -48,57 +47,7 @@ class TopProfilePart extends StatelessWidget {
             ],
           ),
           K.sizedBoxH20,
-          //    Row(
-          //   children: [
-          //     Expanded(
-          //       flex:2,
-          //       child: SizedBox(
-          //         // height:40.h,
-          //         // width: 200.w,
-          //         child: CustomButton(
-          //           onPressed: () {
-          //
-          //             showCustomBottomSheet(
-          //               context ,
-          //               onPressed: (){},   );
-          //             // NavigationHelper.navigateAfterBuild(context, AppPaths.home);
-          //             // context.read<AccountsCubit>().addNewAccount();
-          //
-          //           },
-          //           bg: Colors.white,
-          //           isValid: true,
-          //           isBorder: true,
-          //           text: ' Create Agent ',
-          //
-          //           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-          //               fontWeight: FontWeight.w600,
-          //               color: AppColors.primaryColorDark,
-          //               fontSize: 13.sp
-          //           ),
-          //         ),
-          //       ),
-          //     ),K.sizedBoxW10,
-          //     SizedBox(
-          //       // height:40.h,
-          //       width: 40.w,
-          //       child: CustomButton(
-          //         onPressed: () {  },
-          //         bg: AppColors.primaryColorDark,
-          //         isValid: true,
-          //         isBorder: true,
-          //         text: ' + ',
-          //         borderColors:  Colors.white,
-          //
-          //         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-          //             fontWeight: FontWeight.w600,
-          //             color: AppColors.whiteColor,
-          //             fontSize: 13.sp
-          //         ),
-          //       ),
-          //
-          //     ),
-          //   ],
-          // ),
+
           BlocBuilder<HomeCubit, HomeState>(
             builder: (context, state) {
               return Row(
@@ -125,22 +74,6 @@ class TopProfilePart extends StatelessWidget {
                       ),
                     ),
                   K.sizedBoxW10,
-                  // if (!state.isAgent)
-                  // SizedBox(
-                  //   width: 40.w,
-                  //   child: CustomButton(
-                  //     onPressed: () {},
-                  //     bg: AppColors.primaryColorDark,
-                  //     isValid: true,
-                  //     isBorder: true,
-                  //     text: ' + ',
-                  //     borderColors: Colors.white,
-                  //     style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                  //         fontWeight: FontWeight.w600,
-                  //         color: AppColors.whiteColor,
-                  //         fontSize: 13.sp),
-                  //   ),
-                  // ),
                 ],
               );
             },

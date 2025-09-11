@@ -1,25 +1,5 @@
 part of 'home_cubit.dart';
 
-
-// class HomeState extends Equatable {
-//   final int currentIndex;
-//   final int connectivityStatus;
-//
-//   HomeState({
-//     this.currentIndex = 0,
-//     this.connectivityStatus = 1,
-//   });
-//
-//   HomeState copyWith({int? currentIndex, int? connectivityStatus}) {
-//     return HomeState(
-//       currentIndex: currentIndex ?? this.currentIndex,
-//       connectivityStatus: connectivityStatus ?? this.connectivityStatus,
-//     );
-//   }
-//
-//   @override
-//   List<Object?> get props => [currentIndex, connectivityStatus];
-// }
 class HomeState extends Equatable {
   final int currentIndex;
   final int connectivityStatus;
@@ -58,6 +38,7 @@ class GetIsAgentStatusSuccess extends HomeState {
   @override
   List<Object?> get props => [isAgent, ...super.props]; // Include props from HomeState
 }
+
 class GetUserNameSuccess extends HomeState {
   final String username;
 
@@ -69,6 +50,7 @@ class GetUserNameError extends HomeState {
 
   const GetUserNameError({required this.errorMessage});
 }
+
 class GetIsAgentStatusError extends HomeState {
   final String errorMessage;
 

@@ -48,16 +48,7 @@ class CreatAccountScreen extends StatelessWidget {
                       );
                     },
                   ),
-                  // BlocBuilder<DropdownCubit<String>, String?>(
-                  //   builder: (context, selectedItem) {
-                  //     return Text(
-                  //       selectedItem == null
-                  //           ? "No item selected"
-                  //           : "Selected: $selectedItem",
-                  //       style: TextStyle(fontSize: 16),
-                  //     );
-                  //   },
-                  // ),
+
                   const SizedBox(height: 20),
                   CustomTextField(
                     hintText: "Merchant Id *",

@@ -7,9 +7,6 @@ import '../../../../../common/enums/input_enums.dart';
 import '../../../../../core/util/app_consts.dart';
 import '../../../../../core/util/validator.dart';
 import '../../../../../widgeta/custom_button.dart';
-import '../../../../accounts/presentation/manager/banks_names/banks_names_cubit.dart';
-import '../../../../create_bank_acc/data/model/bank_name_model.dart';
-import '../../../../create_bank_acc/widget/custom_drop_down.dart';
 import '../../../../create_bank_acc/widget/custom_text_field.dart';
 import '../../../../search/presentaion/pages/search_screen.dart';
 import '../../components/file_upload_widgets.dart';
@@ -26,11 +23,11 @@ class _AddComplaintScreenState extends State<AddComplaintScreen>
     with WidgetsBindingObserver {
   final ScrollController _scrollController = ScrollController();
 
-  void _scrollToMiddle() {
+  void scrollToMiddle() {
     double middlePosition = _scrollController.position.maxScrollExtent / 2;
     _scrollController.animateTo(
       middlePosition,
-      duration: Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
     );
   }
@@ -60,10 +57,10 @@ class _AddComplaintScreenState extends State<AddComplaintScreen>
   }
 
   void _scrollToFocusedField() {
-    Future.delayed(Duration(milliseconds: 300), () {
+    Future.delayed(const Duration(milliseconds: 300), () {
       _scrollController.animateTo(
         _scrollController.position.maxScrollExtent / 2, // Scroll to middle
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
       );
     });
@@ -78,7 +75,6 @@ class _AddComplaintScreenState extends State<AddComplaintScreen>
         backgroundColor: Colors.white,
         title: Text('Add Complaint', style: K.blackCardBoldTextStyle),
         centerTitle: false,
-        actions: [],
         leading: null,
       ),
       body: SingleChildScrollView(
@@ -123,10 +119,10 @@ class _AddComplaintScreenState extends State<AddComplaintScreen>
                       },
                     ),
                     const SizedBox(height: 20),
-                    SearchWidget(hint: 'Search', type: SearchType.bank),
+                    const SearchWidget(hint: 'Search', type: SearchType.bank),
                     const SizedBox(height: 20),
 
-                    FilePickerButton(),
+                    const FilePickerButton(),
                     const UploadedFilesList(),
                     const SizedBox(height: 20),
 

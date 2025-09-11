@@ -1,5 +1,4 @@
 import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gamingpe/common/AppColors.dart';
@@ -16,10 +15,7 @@ class ComplaintListScreen extends StatelessWidget {
       backgroundColor: AppColors.bgColor,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text(
-          'Complaints ',
-          style: K.blackCardBoldTextStyle,
-        ),
+        title: Text('Complaints ', style: K.blackCardBoldTextStyle),
         centerTitle: false,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
@@ -30,27 +26,19 @@ class ComplaintListScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          SizedBox(
-            height: 30.h,
-          ),
+          SizedBox(height: 30.h),
           Padding(
             padding: const EdgeInsets.all(15.0),
             child: InkWell(
               onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  AppPaths.complaintScreen,
-                );
+                Navigator.pushNamed(context, AppPaths.complaintScreen);
               },
               child: DottedBorder(
-                // color: Colors.blue,
-                // strokeWidth: 1.5,
-                // dashPattern: const [6, 3],
-                // borderType: BorderType.RRect,
-                // radius: Radius.circular(12.r),
                 child: Container(
-                  padding:
-                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 13.w),
+                  padding: EdgeInsets.symmetric(
+                    vertical: 12.h,
+                    horizontal: 13.w,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -73,9 +61,7 @@ class ComplaintListScreen extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(
-            height: 10.h,
-          ),
+          SizedBox(height: 10.h),
           const Expanded(child: ComplaintList()),
         ],
         // ),

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gamingpe/featurs/auth/domain/use_cases/get_auth_data.dart';
+import 'package:gamingpe/helper/sms/sms_services.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/use_cases/cache_user_model.dart';
 import '../../domain/use_cases/login_use_case.dart';
@@ -17,7 +18,7 @@ class LoginCubit extends Cubit<LoginState> {
   final SaveApiSecretUseCase saveApiSecretUseCase;
   final SaveApiKeyUseCase saveApiKeyUseCase;
   final GetTokenUseCase getTokenUseCase;
-  // final SendSmsService sendSmsService;
+  final SendSmsService sendSmsService;
   final CacheUserModelUseCase cacheUserModelUseCase;
   final GetCachedUserDataUseCase getCachedUserDataUseCase;
 
@@ -25,7 +26,7 @@ class LoginCubit extends Cubit<LoginState> {
     this.loginUseCase,
     this.saveTokenUseCase,
     this.getTokenUseCase,
-    // this.sendSmsService,
+    this.sendSmsService,
     this.cacheUserModelUseCase,
     this.getCachedUserDataUseCase,
     this.saveApiSecretUseCase,

@@ -1,5 +1,3 @@
-
-
 class GetFindByVendorOrAgentModel {
   String id;
   String name;
@@ -79,53 +77,55 @@ class GetFindByVendorOrAgentModel {
     required this.v,
   });
 
+  bool get displayStopButtonBasedOnStatus => status == 3 ? true : false;
+  bool get displayLiveButtonBasedOnStatus =>
+      (status != 3 && status != 8) ? true : false;
 
-bool get displayStopButtonBasedOnStatus =>status ==3?true:false;
-bool  get displayLiveButtonBasedOnStatus =>(status !=3 &&status !=8)?true:false;
-
-  factory GetFindByVendorOrAgentModel.fromJson(Map<String, dynamic> json) =>
-      GetFindByVendorOrAgentModel(
-        id: json["id"] ?? "",
-        name: json["name"] ?? "",
-        number: json["number"] ?? "",
-        upiId: json["upi_id"] ?? "",
-        global: json["global"],
-        accountType: json["accountType"] ?? 0,
-        loginId: json["loginId"] ?? "",
-        username: json["username"] ?? "",
-        password: json["password"] ?? "",
-        trxnPassword: json["trxnPassword"] ?? "",
-        status: json["status"] ?? 0,
-        otpAccess: json["otpAccess"] ?? "",
-        channel: json["channel"] ?? 0,
-        bankId:
-            (json["bankId"] == null || json["bankId"] =='') ?
-              BankId(id: "", name: "", v: 0): BankId.fromJson(json["bankId"] ?? {}),
-        vendorId: VendorId.fromJson(json["vendorId"] ?? {}),
-        dailyLimit: json["daily_limit"] ?? 0,
-        limitPercentage: json["limit_percentage"] ?? 0,
-        dailyIncome: json["daily_income"] ?? 0,
-        incomesToday: json["incomes_today"] ?? 0,
-        isActive: json["is_active"],
-        showQRUPIId: json["showQRUPIId"],
-        remark: json["remark"],
-        showAccNoIFSCCode: json["showAccNoIFSCCode"],
-        ifscCode: json["ifscCode"] ?? "",
-        isStatusAutoUpdated: json["isStatusAutoUpdated"],
-        qrcodeUrl: json["qrcode_url"],
-        createdBy: json["createdBy"] ?? "",
-        agentId: json["agentId"],
-        userIds: List<String>.from(json["userIds"]?.map((x) => x) ?? []),
-        beneficiaryAccounts: List<dynamic>.from(json["beneficiaryAccounts"] ?? []),
-        paymentMethods: List<dynamic>.from(json["paymentMethods"] ?? []),
-        qrsList: List<Qr>.from(json["qrsList"]?.map((x) => Qr.fromJson(x)) ?? []),
-        keyValueList: List<KeyValue>.from(
-            json["keyValueList"]?.map((x) => KeyValue.fromJson(x)) ?? []),
-        createdAt: DateTime.parse(json["createdAt"] ?? DateTime.now().toString()),
-        updatedAt: DateTime.parse(json["updatedAt"] ?? DateTime.now().toString()),
-        statusHistory: List<dynamic>.from(json["statusHistory"] ?? []),
-        v: json["__v"] ?? 0,
-      );
+  factory GetFindByVendorOrAgentModel.fromJson(
+    Map<String, dynamic> json,
+  ) => GetFindByVendorOrAgentModel(
+    id: json["id"] ?? "",
+    name: json["name"] ?? "",
+    number: json["number"] ?? "",
+    upiId: json["upi_id"] ?? "",
+    global: json["global"],
+    accountType: json["accountType"] ?? 0,
+    loginId: json["loginId"] ?? "",
+    username: json["username"] ?? "",
+    password: json["password"] ?? "",
+    trxnPassword: json["trxnPassword"] ?? "",
+    status: json["status"] ?? 0,
+    otpAccess: json["otpAccess"] ?? "",
+    channel: json["channel"] ?? 0,
+    bankId: (json["bankId"] == null || json["bankId"] == '')
+        ? BankId(id: "", name: "", v: 0)
+        : BankId.fromJson(json["bankId"] ?? {}),
+    vendorId: VendorId.fromJson(json["vendorId"] ?? {}),
+    dailyLimit: json["daily_limit"] ?? 0,
+    limitPercentage: json["limit_percentage"] ?? 0,
+    dailyIncome: json["daily_income"] ?? 0,
+    incomesToday: json["incomes_today"] ?? 0,
+    isActive: json["is_active"],
+    showQRUPIId: json["showQRUPIId"],
+    remark: json["remark"],
+    showAccNoIFSCCode: json["showAccNoIFSCCode"],
+    ifscCode: json["ifscCode"] ?? "",
+    isStatusAutoUpdated: json["isStatusAutoUpdated"],
+    qrcodeUrl: json["qrcode_url"],
+    createdBy: json["createdBy"] ?? "",
+    agentId: json["agentId"],
+    userIds: List<String>.from(json["userIds"]?.map((x) => x) ?? []),
+    beneficiaryAccounts: List<dynamic>.from(json["beneficiaryAccounts"] ?? []),
+    paymentMethods: List<dynamic>.from(json["paymentMethods"] ?? []),
+    qrsList: List<Qr>.from(json["qrsList"]?.map((x) => Qr.fromJson(x)) ?? []),
+    keyValueList: List<KeyValue>.from(
+      json["keyValueList"]?.map((x) => KeyValue.fromJson(x)) ?? [],
+    ),
+    createdAt: DateTime.parse(json["createdAt"] ?? DateTime.now().toString()),
+    updatedAt: DateTime.parse(json["updatedAt"] ?? DateTime.now().toString()),
+    statusHistory: List<dynamic>.from(json["statusHistory"] ?? []),
+    v: json["__v"] ?? 0,
+  );
 
   Map<String, dynamic> toJson() => {
     "_id": id,
@@ -188,8 +188,10 @@ class BankId {
     name: json["name"] ?? "",
     uploadExcelFileHeaderInfo: json["uploadExcelFileHeaderInfo"] != null
         ? List<UploadExcelFileHeaderInfo>.from(
-        (json["uploadExcelFileHeaderInfo"] as List)
-            .map((e) => UploadExcelFileHeaderInfo.fromJson(e)))
+            (json["uploadExcelFileHeaderInfo"] as List).map(
+              (e) => UploadExcelFileHeaderInfo.fromJson(e),
+            ),
+          )
         : null,
     uploadCSVFileHeaderInfo: json["uploadCSVFileHeaderInfo"],
     v: json["__v"] ?? 0,
@@ -198,12 +200,13 @@ class BankId {
   Map<String, dynamic> toJson() => {
     "_id": id,
     "name": name,
-    "uploadExcelFileHeaderInfo": uploadExcelFileHeaderInfo?.map((e) => e.toJson()).toList(),
+    "uploadExcelFileHeaderInfo": uploadExcelFileHeaderInfo
+        ?.map((e) => e.toJson())
+        .toList(),
     "uploadCSVFileHeaderInfo": uploadCSVFileHeaderInfo,
     "__v": v,
   };
 }
-
 
 class UploadExcelFileHeaderInfo {
   int header;
@@ -219,7 +222,9 @@ class UploadExcelFileHeaderInfo {
   factory UploadExcelFileHeaderInfo.fromJson(Map<String, dynamic> json) =>
       UploadExcelFileHeaderInfo(
         header: json["header"],
-        bankAccountIndex: List<int>.from(json["bankAccountIndex"].map((x) => x)),
+        bankAccountIndex: List<int>.from(
+          json["bankAccountIndex"].map((x) => x),
+        ),
         dataIndex: DataIndex.fromJson(json["dataIndex"]),
       );
 
@@ -235,17 +240,10 @@ class DataIndex {
   int data;
   int amount;
 
-  DataIndex({
-    required this.date,
-    required this.data,
-    required this.amount,
-  });
+  DataIndex({required this.date, required this.data, required this.amount});
 
-  factory DataIndex.fromJson(Map<String, dynamic> json) => DataIndex(
-    date: json["date"],
-    data: json["data"],
-    amount: json["amount"],
-  );
+  factory DataIndex.fromJson(Map<String, dynamic> json) =>
+      DataIndex(date: json["date"], data: json["data"], amount: json["amount"]);
 
   Map<String, dynamic> toJson() => {
     "date": date,
@@ -293,19 +291,12 @@ class VendorId {
 class Qr {
   String name;
   String url;
-  bool ?isActive;
+  bool? isActive;
 
-  Qr({
-    required this.name,
-    required this.url,
-      this.isActive,
-  });
+  Qr({required this.name, required this.url, this.isActive});
 
-  factory Qr.fromJson(Map<String, dynamic> json) => Qr(
-    name: json["name"],
-    url: json["url"],
-    isActive: json["isActive"],
-  );
+  factory Qr.fromJson(Map<String, dynamic> json) =>
+      Qr(name: json["name"], url: json["url"], isActive: json["isActive"]);
 
   Map<String, dynamic> toJson() => {
     "name": name,
@@ -318,18 +309,10 @@ class KeyValue {
   String key;
   String value;
 
-  KeyValue({
-    required this.key,
-    required this.value,
-  });
+  KeyValue({required this.key, required this.value});
 
-  factory KeyValue.fromJson(Map<String, dynamic> json) => KeyValue(
-    key: json["key"],
-    value: json["value"],
-  );
+  factory KeyValue.fromJson(Map<String, dynamic> json) =>
+      KeyValue(key: json["key"], value: json["value"]);
 
-  Map<String, dynamic> toJson() => {
-    "key": key,
-    "value": value,
-  };
+  Map<String, dynamic> toJson() => {"key": key, "value": value};
 }

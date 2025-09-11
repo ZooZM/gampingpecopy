@@ -138,7 +138,8 @@
       ],
       "cmakeToolchainFile": "/Users/mohammedali/Library/Android/sdk/ndk/27.0.12077973/build/cmake/android.toolchain.cmake",
       "cmake": {
-        "cmakeExe": "/Users/mohammedali/Library/Android/sdk/cmake/3.22.1/bin/cmake"
+        "cmakeExe": "/Users/mohammedali/Library/Android/sdk/cmake/3.18.1/bin/cmake",
+        "cmakeDirFromPropertiesFile": "/Users/mohammedali/Library/Android/sdk/cmake/3.18.1"
       },
       "stlSharedObjectMap": {
         "LIBCXX_SHARED": {
@@ -160,7 +161,7 @@
         "isPrefabEnabled": false
       },
       "outputOptions": [],
-      "ninjaExe": "/Users/mohammedali/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "ninjaExe": "/Users/mohammedali/Library/Android/sdk/cmake/3.18.1/bin/ninja",
       "hasBuildTimeInformation": true
     },
     "prefabClassPaths": [],
@@ -187,7 +188,7 @@
     "-DANDROID_NDK\u003d/Users/mohammedali/Library/Android/sdk/ndk/27.0.12077973",
     "-DCMAKE_ANDROID_NDK\u003d/Users/mohammedali/Library/Android/sdk/ndk/27.0.12077973",
     "-DCMAKE_TOOLCHAIN_FILE\u003d/Users/mohammedali/Library/Android/sdk/ndk/27.0.12077973/build/cmake/android.toolchain.cmake",
-    "-DCMAKE_MAKE_PROGRAM\u003d/Users/mohammedali/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-DCMAKE_MAKE_PROGRAM\u003d/Users/mohammedali/Library/Android/sdk/cmake/3.18.1/bin/ninja",
     "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY\u003d/Users/mohammedali/Documents/work/gamingpe/android/app/build/intermediates/cxx/debug/2e401p2m/obj/x86_64",
     "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY\u003d/Users/mohammedali/Documents/work/gamingpe/android/app/build/intermediates/cxx/debug/2e401p2m/obj/x86_64",
     "-B/Users/mohammedali/Documents/work/gamingpe/android/app/.cxx/debug/2e401p2m/x86_64",

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:gamingpe/featurs/Bank_accounts_limited_access/data/models/bank_account.dart';
 import 'package:gamingpe/featurs/accounts/data/models/find_by_vendor_model.dart';
 import 'package:gamingpe/featurs/accounts/data/models/stop_acc_res_model.dart';
-import 'package:gamingpe/featurs/accounts/presentation/domain/model/stop_req_model.dart';
+import 'package:gamingpe/featurs/accounts/presentation/domain/entities/stop_req_model.dart';
 import 'package:gamingpe/featurs/auth/domain/entities/user_entity.dart';
 import 'package:gamingpe/featurs/complaint/data/model/add_complain_req.dart';
 import 'package:gamingpe/featurs/complaint/data/model/complaint_bank_acc_model.dart';
@@ -13,6 +13,7 @@ import 'package:gamingpe/featurs/create_bank_acc/data/model/create_bank_Acc_res.
 import 'package:gamingpe/featurs/create_bank_acc/data/model/get_all_agents_model.dart';
 import 'package:gamingpe/featurs/onboarding/model/app_version_res.dart';
 import 'package:gamingpe/featurs/profile/data/model/create_agent_res.dart';
+import 'package:gamingpe/featurs/sms_screen/data/model/sms_res_model.dart';
 // import '../featurs/Bank_accounts_limited_access/data/models/bank_account.dart';
 // import '../featurs/accounts/data/models/find_by_vendor_model.dart';
 // import '../featurs/accounts/data/models/stop_acc_res_model.dart';
@@ -159,18 +160,18 @@ class ApiService {
 
   // ///____________________
 
-  // Future<NetworkState<List<SmsResponseModel>>> getSms() async {
-  //   //movies
-  //   return await _networkService.invokeRequest(
-  //     method: HttpMethods.get,
-  //     converter: (json) {
-  //       final List<dynamic> jsonList = json as List<dynamic>;
-  //       return jsonList.map((item) => SmsResponseModel.fromJson(item)).toList();
-  //     },
-  //     endpoint: APiConstants.getAgentMessages,
-  //     isMockupRequest: false,
-  //   );
-  // }
+  Future<NetworkState<List<SmsResponseModel>>> getSms() async {
+    //movies
+    return await _networkService.invokeRequest(
+      method: HttpMethods.get,
+      converter: (json) {
+        final List<dynamic> jsonList = json as List<dynamic>;
+        return jsonList.map((item) => SmsResponseModel.fromJson(item)).toList();
+      },
+      endpoint: APiConstants.getAgentMessages,
+      isMockupRequest: false,
+    );
+  }
 
   ///Post sms\'s  for on db
 

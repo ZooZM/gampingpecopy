@@ -2,7 +2,7 @@ import '../../../../networking/api_service.dart';
 import '../../../../networking/network_state.dart';
 import '../../../accounts/data/models/find_by_vendor_model.dart';
 import '../../../accounts/data/models/stop_acc_res_model.dart';
-import '../../../accounts/presentation/domain/model/stop_req_model.dart';
+import '../../../accounts/presentation/domain/entities/stop_req_model.dart';
 import '../../../create_bank_acc/data/model/bank_name_model.dart';
 import '../../../create_bank_acc/data/model/get_all_agents_model.dart';
 import '../models/bank_account.dart';

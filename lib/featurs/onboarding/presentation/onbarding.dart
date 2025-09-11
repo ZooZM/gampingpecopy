@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gamingpe/featurs/auth/presentation/pages/login/login_screen.dart';
-// import 'package:gamingpe/featurs/homeScreen/presentaion/pages/home_screen.dart';
 import 'package:introduction_slider/source/presentation/pages/introduction_slider.dart';
 import 'package:introduction_slider/source/presentation/widgets/background_decoration.dart';
 import 'package:introduction_slider/source/presentation/widgets/buttons.dart';
@@ -56,7 +55,6 @@ class OnBoardingScreen extends StatelessWidget {
                 ),
               ),
               home: const LoginScreen(),
-              // home: HomeScreen(),
             ),
             next: Next(
               child: Container(

@@ -26,11 +26,6 @@ PreferredSizeWidget homeAppBar(BuildContext context) {
       context.read<HomeCubit>().state.currentIndex == 0
           ? InkWell(
               onTap: () {
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //       builder: (context) => ProfileScreen()),
-                // );
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   Navigator.of(context).push(_createRoute());
                 });

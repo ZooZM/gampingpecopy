@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-// final avatar = avatarFromJson(jsonString);
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -44,21 +40,12 @@ class Datum {
   final int id;
   final String link;
 
-  const Datum({
-    required this.id,
-    required this.link,
-  });
+  const Datum({required this.id, required this.link});
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-    id: json["id"],
-    link: json["link"],
-  );
+  factory Datum.fromJson(Map<String, dynamic> json) =>
+      Datum(id: json["id"], link: json["link"]);
 
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "link": link,
-  };
-
+  Map<String, dynamic> toJson() => {"id": id, "link": link};
 
   static Future<File> downloadImage(String imageUrl) async {
     try {

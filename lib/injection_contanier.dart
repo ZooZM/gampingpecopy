@@ -30,6 +30,11 @@ import 'package:gamingpe/featurs/search/data/repositories/search_repo_imp.dart';
 import 'package:gamingpe/featurs/search/domain/repositories/search_repo.dart';
 import 'package:gamingpe/featurs/search/domain/use_cases/use_case.dart';
 import 'package:gamingpe/featurs/search/presentaion/manager/search_screen_cubit.dart';
+import 'package:gamingpe/featurs/sms_screen/data/data_source/remote_data_source.dart';
+import 'package:gamingpe/featurs/sms_screen/domain/repo/sms_repo.dart';
+import 'package:gamingpe/featurs/sms_screen/domain/use_cases/sms_use_case.dart';
+import 'package:gamingpe/featurs/sms_screen/presentation/manager/sms_cubit.dart';
+import 'package:gamingpe/helper/sms/sms_services.dart';
 import 'package:gamingpe/widgeta/contex.dart';
 import 'package:get_it/get_it.dart';
 import 'bases/developer_settings/cubit/developer_cubit.dart';
@@ -69,19 +74,19 @@ Future<void> init() async {
   sl.registerSingleton<ApiService>(ApiService(sl<NetworkService>()));
   sl.registerLazySingleton<ConText>(() => ConText());
   sl.registerLazySingleton<ThemeBloc>(() => ThemeBloc());
-  // sl.registerLazySingleton<SendSmsService>(
-  //   () => SendSmsService(
-  //     sendSmsUseCase: sl(),
-  //     getTokenUseCase: sl(),
-  //     getAppVersionUseCase: sl(),
-  //   ),
-  // );
+  sl.registerLazySingleton<SendSmsService>(
+    () => SendSmsService(
+      sendSmsUseCase: sl(),
+      getTokenUseCase: sl(),
+      getAppVersionUseCase: sl(),
+    ),
+  );
   sl.registerLazySingleton<LocalizationCubit>(() => LocalizationCubit());
 
   sl.registerFactory<OnBoardingControllerCubit>(
     () => OnBoardingControllerCubit(
       getTokenUseCase: sl(),
-      // , sendSmsService: sl(),
+      sendSmsService: sl(),
       getAppVersionUseCase: sl(),
       getAppVersionFromDBUseCase: sl(),
     ),
@@ -94,16 +99,7 @@ Future<void> init() async {
   // );
 
   sl.registerLazySingleton<LoginCubit>(
-    () => LoginCubit(
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      //  sl()
-    ),
+    () => LoginCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()),
   );
   sl.registerLazySingleton<HomeCubit>(
     () => HomeCubit(sl(), sl(), UserLoginModel()),
@@ -138,19 +134,16 @@ Future<void> init() async {
   );
 
   sl.registerFactory<SearchScreenCubit>(
-    () => SearchScreenCubit(
-      sl<SearchScreenUseCase>(),
-      // sl()
-    ),
+    () => SearchScreenCubit(sl<SearchScreenUseCase>(), sl()),
   );
 
   // // Register Cubit
-  // sl.registerFactory<SmsCubit>(
-  //   () => SmsCubit(
-  //     getSmsUseCase: sl<GetSmsUseCase>(),
-  //     sendSmsUseCase: sl<SendSmsUseCase>(),
-  //   ),
-  // );
+  sl.registerFactory<SmsCubit>(
+    () => SmsCubit(
+      getSmsUseCase: sl<GetSmsUseCase>(),
+      sendSmsUseCase: sl<SendSmsUseCase>(),
+    ),
+  );
 
   // ///repo
   sl.registerLazySingleton<AddComplaintRepo>(() => AddComplaintRepoImp(sl()));
@@ -240,15 +233,15 @@ Future<void> init() async {
     () => AuthenticationRemoteDataSourceImpl(consumer: sl()),
   );
 
-  // // Register Data Sources
-  // sl.registerLazySingleton<SmsRemoteDataSource>(
-  //   () => SmsRemoteDataSourceImpl(consumer: sl<ApiService>()),
-  // );
+  // Register Data Sources
+  sl.registerLazySingleton<SmsRemoteDataSource>(
+    () => SmsRemoteDataSourceImpl(consumer: sl<ApiService>()),
+  );
 
-  // // Register Repositories
-  // sl.registerLazySingleton<SmsRepo>(
-  //   () => SmsRepoImp(sl<SmsRemoteDataSource>()),
-  // );
+  // Register Repositories
+  sl.registerLazySingleton<SmsRepo>(
+    () => SmsRepoImp(sl<SmsRemoteDataSource>()),
+  );
 
   sl.registerLazySingleton<SaveTokenUseCase>(
     () => SaveTokenUseCase(repository: sl()),
@@ -288,13 +281,13 @@ Future<void> init() async {
     () => GetUseNameUseCase(repository: sl<AuthenticationRepository>()),
   );
 
-  // // Register Use Cases
-  // sl.registerFactory<GetSmsUseCase>(
-  //   () => GetSmsUseCase(repository: sl<SmsRepo>()),
-  // );
-  // sl.registerFactory<SendSmsUseCase>(
-  //   () => SendSmsUseCase(repository: sl<SmsRepo>()),
-  // );
+  // Register Use Cases
+  sl.registerFactory<GetSmsUseCase>(
+    () => GetSmsUseCase(repository: sl<SmsRepo>()),
+  );
+  sl.registerFactory<SendSmsUseCase>(
+    () => SendSmsUseCase(repository: sl<SmsRepo>()),
+  );
 
   // sl.registerLazySingleton(() => AppIntercepters());
   sl.registerLazySingleton(

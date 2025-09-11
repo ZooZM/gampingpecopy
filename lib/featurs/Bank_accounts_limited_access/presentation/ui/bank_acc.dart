@@ -1,26 +1,3 @@
-
-
-
-// class BankAccountCubit extends Cubit<List<BankAccount>> {
-//   BankAccountCubit() : super([
-//     BankAccount(
-//       bankName: "IOB",
-//       accountName: "John Doe",
-//       loginId: "Nariox708",
-//       userId: "Nariox7",
-//       password: "Abcd@1234",
-//       amount: 10.0,
-//     ),
-//     BankAccount(
-//       bankName: "XYZ Bank",
-//       accountName: "Jane Smith",
-//       loginId: "jsmith",
-//       userId: "JS456",
-//       password: "pass456",
-//       amount: 20000.0,
-//     ),
-//   ]);
-// }
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gamingpe/common/AppColors.dart';
@@ -39,16 +16,13 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
   @override
   void initState() {
     super.initState();
-     // context.read<BankAccountCubit>().loadBankAccounts();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        title: const Text('Withdrawal'),
-      ),
+      appBar: AppBar(title: const Text('Withdrawal')),
       body: Center(
         child: BlocBuilder<BankAccountCubit, BanksScreenState>(
           builder: (context, state) {
@@ -61,14 +35,18 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                 itemCount: state.banks.length,
                 itemBuilder: (context, index) {
                   final bankAccount = state.banks[index];
-                  return BankAccountCard(bankAccount: bankAccount); // Using the extracted card widget
+                  return BankAccountCard(
+                    bankAccount: bankAccount,
+                  ); // Using the extracted card widget
                 },
               );
             } else if (state is GetBanksDataError) {
               return Center(
                 child: Text(
                   state.message,
-                  style: const TextStyle(color: Colors.red), // Error message styling
+                  style: const TextStyle(
+                    color: Colors.red,
+                  ), // Error message styling
                 ),
               );
             } else {

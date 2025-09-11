@@ -20,7 +20,6 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   String username = '';
   String version = '';
-  // String dateOfCreation ='2024-12-27 12:00 ';//1.0.9
   String dateOfCreation = '2025-07-25 7:00 Pm'; //1.0.10
 
   /// Get the package info

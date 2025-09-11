@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/material.dart';
 
 void showMandatoryUpdateDialog(BuildContext context) {
@@ -41,4 +38,3 @@ void showMandatoryUpdateDialog(BuildContext context) {
     },
   );
 }
-

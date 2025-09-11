@@ -1,0 +1,93 @@
+import 'package:gamingpe/featurs/accounts/data/models/find_by_vendor_model.dart';
+
+class CreateBankAccountReq {
+  final String? bankId;
+  final String? name;
+  final String? upiId;
+  final String? number;
+  final String? vendorId;
+  final String? userId;
+  final String? dailyLimit;
+  final String? qrcodeUrl;
+  final String? ifscCode;
+  final bool? otpAccess;
+  final String? trxnPassword;
+  final String? password;
+  final String? username;
+  final String? loginId;
+  final String? registeredPhoneNo;
+  final String? agentId;
+  final List<KeyValue>? keyValueList;
+  final List<Qr>? qrList;
+
+  CreateBankAccountReq({
+    this.bankId,
+    this.name,
+    this.upiId,
+    this.number,
+    this.vendorId,
+    this.userId,
+    this.dailyLimit,
+    this.qrcodeUrl,
+    this.ifscCode,
+    this.otpAccess,
+    this.trxnPassword,
+    this.password,
+    this.username,
+    this.loginId,
+    this.registeredPhoneNo,
+    this.agentId,
+    this.keyValueList,
+    this.qrList,
+  });
+
+  factory CreateBankAccountReq.fromJson(Map<String, dynamic> json) {
+    return CreateBankAccountReq(
+      bankId: json['bankId'],
+      name: json['name'],
+      upiId: json['upi_id'],
+      number: json['number'],
+      vendorId: json['vendorId'],
+      userId: json['userId'],
+      dailyLimit: json['dailyLimit'],
+      qrcodeUrl: json['qrcodeUrl'],
+      ifscCode: json['ifscCode'],
+      otpAccess: json['otpAccess'],
+      trxnPassword: json['trxnPassword'],
+      password: json['password'],
+      username: json['username'],
+      loginId: json['loginId'],
+      registeredPhoneNo: json['registeredPhoneNo'], //hww
+      agentId: json['agentId'],
+      keyValueList: (json['keyValueList'] as List<dynamic>?)
+          ?.map((e) => KeyValue.fromJson(e))
+          .toList(),
+      qrList: (json['qrsList'] as List<dynamic>?)
+          ?.map((e) => Qr.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'bankId': bankId,
+      'name': name,
+      'upi_id': upiId,
+      'number': number,
+      'vendorId': vendorId,
+      'userId': userId,
+      'dailyLimit': dailyLimit,
+      'qrcodeUrl': qrcodeUrl,
+      'ifscCode': ifscCode,
+      'otpAccess': otpAccess,
+      'trxnPassword': trxnPassword,
+      'password': password,
+      'username': username,
+      'loginId': loginId,
+      'registeredPhoneNo': registeredPhoneNo,
+      'agentId': agentId,
+      'keyValueList': keyValueList?.map((e) => e.toJson()).toList(),
+      'qrsList': qrList?.map((e) => e.toJson()).toList(),
+    };
+  }
+}

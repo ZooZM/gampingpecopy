@@ -1,4 +1,3 @@
-
 class CreateAccRes {
   final int? status;
   final String? message;
@@ -15,11 +14,7 @@ class CreateAccRes {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'status': status,
-      'message': message,
-      'data': data?.toJson(),
-    };
+    return {'status': status, 'message': message, 'data': data?.toJson()};
   }
 }
 
@@ -127,7 +122,9 @@ class Data {
       isStatusAutoUpdated: json['isStatusAutoUpdated'] as bool?,
       qrcodeUrl: json['qrcode_url'] as String?,
       createdBy: json['createdBy'] as String?,
-      userIds: (json['userIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      userIds: (json['userIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       beneficiaryAccounts: json['beneficiaryAccounts'] as List<dynamic>?,
       registeredPhoneNo: json['registeredPhoneNo'] as String?,
       paymentMethods: json['paymentMethods'] as List<dynamic>?,
@@ -194,17 +191,11 @@ class QrList {
   QrList({this.name, this.url});
 
   factory QrList.fromJson(Map<String, dynamic> json) {
-    return QrList(
-      name: json['name'] as String?,
-      url: json['url'] as String?,
-    );
+    return QrList(name: json['name'] as String?, url: json['url'] as String?);
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'url': url,
-    };
+    return {'name': name, 'url': url};
   }
 }
 

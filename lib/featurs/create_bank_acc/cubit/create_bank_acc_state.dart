@@ -1,40 +1,10 @@
-// class CreateBankAccState {
-//   final Map<String, bool> paymentMethods;
-//   final List<String> teams;
-//   final int selectedRange; // Add selectedRange to track the selected radio button range
-//
-//   CreateBankAccState({
-//     required this.paymentMethods,
-//     required this.teams,
-//     this.selectedRange = 0, // Default to 0 or any other value you want to use as the initial value
-//   });
-//
-//   // A copyWith method to easily update parts of the state
-//   CreateBankAccState copyWith({
-//     Map<String, bool>? paymentMethods,
-//     List<String>? teams,
-//     int? selectedRange, // Allow updating selectedRange as well
-//   }) {
-//     return CreateBankAccState(
-//       paymentMethods: paymentMethods ?? this.paymentMethods,
-//       teams: teams ?? this.teams,
-//       selectedRange: selectedRange ?? this.selectedRange, // Update selectedRange
-//     );
-//   }
-//
-//
-// }
-//
-//
-// }
 import 'package:equatable/equatable.dart';
-
 
 import '../data/model/craete_bank_acc_req.dart';
 
 /// Base state for AddBankAccCubit
 abstract class AddBankAccState extends Equatable {
-  final Map<String, bool> ?paymentMethods;
+  final Map<String, bool>? paymentMethods;
   // final List<String> ?teams;
   final int selectedRange;
 
@@ -57,7 +27,7 @@ abstract class AddBankAccState extends Equatable {
   }
 
   @override
-  List<Object> get props => [paymentMethods??[],   selectedRange];
+  List<Object> get props => [paymentMethods ?? [], selectedRange];
 }
 
 /// Initial state
@@ -69,25 +39,6 @@ class AddBankAccInitial extends AddBankAccState {
   });
 }
 
-
-/// Base state for AddBankAccCubit
-// abstract class AddBankAccState extends Equatable {
-//   final Map<String, bool>? paymentMethods;
-//   final List<String>? teams;
-//   final int selectedRange;
-//
-//   const AddBankAccState({
-//     this.paymentMethods,
-//     this.teams,
-//     this.selectedRange = 0,
-//   });
-//
-//   @override
-//   List<Object> get props => [paymentMethods ?? {}, teams ?? [], selectedRange];
-// }
-
-
-
 /// Loading state
 class AddBankAccLoading extends AddBankAccState {
   const AddBankAccLoading({
@@ -96,7 +47,6 @@ class AddBankAccLoading extends AddBankAccState {
     super.selectedRange,
   });
 }
-
 
 /// State when data is successfully loaded
 class AddBankAccLoaded extends AddBankAccState {
@@ -160,13 +110,7 @@ class CreateBankAccInitial extends AddBankAccState {
 class CreateBankAccountLoading extends AddBankAccState {
   final bool isLoading;
 
-  const CreateBankAccountLoading({
-    required this.isLoading,
-
-  }) : super(
-  );
-
-
+  const CreateBankAccountLoading({required this.isLoading}) : super();
 }
 
 /// State when account creation is successful
@@ -174,15 +118,11 @@ class CreateAccountLoaded extends AddBankAccState {
   final dynamic data;
 
   CreateAccountLoaded(this.data)
-      : super(
-    paymentMethods: {
-      "IMPS": false,
-      "UPI": false,
-      "QR": false,
-    },
-    // teams: [],
-    selectedRange: 0,
-  );
+    : super(
+        paymentMethods: {"IMPS": false, "UPI": false, "QR": false},
+        // teams: [],
+        selectedRange: 0,
+      );
 
   @override
   List<Object> get props => [data];
@@ -192,130 +132,50 @@ class CreateAccountLoaded extends AddBankAccState {
 class CreateAccountError extends AddBankAccState {
   final String message;
 
-  const CreateAccountError(
-      this.message,
-      // {
-      // required Map<String, bool> paymentMethods,
-      // required List<String> teams,
-      // required int selectedRange,
-      // }
-      ) : super(
-    // paymentMethods: paymentMethods,
-    // teams: teams,
-    // selectedRange: selectedRange,
-  );
+  const CreateAccountError(this.message) : super();
 
   @override
   List<Object> get props => [message];
 }
 
-/// State when bank names are successfully loaded
-// class GetBankNamesLoadedSuccess extends AddBankAccState {
-//   final dynamic data;
-//
-//   const GetBankNamesLoadedSuccess(
-//       this.data, {
-//         required super.paymentMethods,
-//         required super.teams,
-//         required super.selectedRange,
-//       });
-//
-//   @override
-//   List<Object> get props => [data, ...super.props];
-// }
-
-/// State when loading bank names fails
-// class GetBankNamesLoadedError extends AddBankAccState {
-//   final String message;
-//
-//   const GetBankNamesLoadedError(
-//       this.message, {
-//         required super.paymentMethods,
-//         required super.teams,
-//         required super.selectedRange,
-//       });
-//
-//   @override
-//   List<Object> get props => [message, ...super.props];
-// }
-
-/// State for loading bank names
-// class GetBankNamesLoading extends AddBankAccState {
-//   const GetBankNamesLoading({
-//     required super.paymentMethods,
-//     required super.teams,
-//     required super.selectedRange,
-//   });
-// }
-//
-// class  GetBankNamesLoadedSucess extends AddBankAccState {
-//   final dynamic data;
-//
-//   const GetBankNamesLoadedSucess(this.data, {
-//     required super.paymentMethods,
-//     required super.teams,
-//     required super.selectedRange,
-//   })
-//   ;
-//
-//
-//
-// }
 class AddBankAccUpdated extends AddBankAccState {
   final List<Map<String, String>> rows;
   const AddBankAccUpdated(this.rows);
-
 }
 
 // emit(CreateAnAgentLoaded());
 
-
-class  CreateAnAgentLoaded
-    extends AddBankAccState {
+class CreateAnAgentLoaded extends AddBankAccState {
   final dynamic data;
 
-  const CreateAnAgentLoaded(
-      this.data,
-      // {
-      // required super.paymentMethods,
-      // required super.teams,
-      // required super.selectedRange,
-      // }
-      )
-  ;
+  const CreateAnAgentLoaded(this.data);
 }
-class  CreateAnAgentLoading
-    extends AddBankAccState {
 
-  const CreateAnAgentLoading(  {
+class CreateAnAgentLoading extends AddBankAccState {
+  const CreateAnAgentLoading({
     required super.paymentMethods,
     // required super.teams,
     required super.selectedRange,
-  })
-  ;
+  });
 }
-class  CreateAnAgentError
-    extends AddBankAccState {
 
-
-  const CreateAnAgentError(  {
+class CreateAnAgentError extends AddBankAccState {
+  const CreateAnAgentError({
     required super.paymentMethods,
 
     required super.selectedRange,
-  })
-  ;
+  });
 }
 
-class AddBankAccWithKeyValuesN extends AddBankAccState{
+class AddBankAccWithKeyValuesN extends AddBankAccState {
   final List<KeyValue> keyValueList;
   const AddBankAccWithKeyValuesN({
-      super.paymentMethods,
-      super.selectedRange,
-    required this.keyValueList ,
+    super.paymentMethods,
+    super.selectedRange,
+    required this.keyValueList,
   });
-
-
 }
+
 class AddBankAccWithKeyValues extends AddBankAccState {
   final List<KeyValue> keyValueList;
 
@@ -344,14 +204,11 @@ class AddBankAccWithKeyValues extends AddBankAccState {
   @override
   List<Object> get props => super.props + [keyValueList];
 }
+
 class CheckQrState extends AddBankAccState {
-
-
-  const CheckQrState(  );
+  const CheckQrState();
 }
+
 class InitialStateClass extends AddBankAccState {
-
-
-  const InitialStateClass(  );
+  const InitialStateClass();
 }
-

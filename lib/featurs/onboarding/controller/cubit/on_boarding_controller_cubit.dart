@@ -5,13 +5,13 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gamingpe/helper/sms/sms_services.dart';
 
 import '../../../../route/paths.dart';
 import '../../../../widgeta/connection_dialog.dart';
 import '../../../../widgeta/contex.dart';
 import '../../../auth/domain/use_cases/get_auth_data.dart';
 import '../../../../bases/base_use_cases/app_version_use_case.dart';
-// import '../../../sms_screen/domain/use_cases/sms_use_case.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -20,13 +20,13 @@ part 'on_boarding_controller_state.dart';
 
 class OnBoardingControllerCubit extends Cubit<SplashState> {
   final GetTokenUseCase getTokenUseCase;
-  // final SendSmsService sendSmsService;
+  final SendSmsService sendSmsService;
   final GetAppVersionFromDBUseCase getAppVersionFromDBUseCase;
   final GetAppVersionUseCase getAppVersionUseCase;
 
   OnBoardingControllerCubit({
     required this.getTokenUseCase,
-    //   required this.sendSmsService,
+    required this.sendSmsService,
     required this.getAppVersionUseCase,
     required this.getAppVersionFromDBUseCase,
   }) : super(InitialState()) {
@@ -37,27 +37,6 @@ class OnBoardingControllerCubit extends Cubit<SplashState> {
   String? appVersionFromApkPackage;
   String? apkLink;
 
-  // checkVersion( ) {
-  //   if (appVersionFromApkPackage != appVersionFromBackEnd) {
-  //     print('Version mismatch detected. AppVersion from back end: $appVersionFromBackEnd, AppVersion from APK: $appVersionFromApkPackage');
-  //
-  //     if (apkLink != null) {
-  //       displayAnAlertDialog(link: apkLink!);
-  //     }
-  //
-  //     emit(GetAppVersionError());
-  //   } else {
-  //     if(ConText.context !=null){
-  //      ScaffoldMessenger.of(ConText.context!).showSnackBar(
-  //       const SnackBar(
-  //         content: Text("Your app is up to date!",style: TextStyle(color: Colors.white),),
-  //         backgroundColor: Colors.green,
-  //         duration: Duration(seconds: 2),
-  //       ),
-  //     );}
-  //   }
-  // }
-
   checkVersion() {
     if (appVersionFromApkPackage != appVersionFromBackEnd) {
       print(
@@ -65,7 +44,6 @@ class OnBoardingControllerCubit extends Cubit<SplashState> {
       );
       if (apkLink != null) {
         return;
-        displayAnAlertDialog(link: apkLink!);
       } else {
         emit(GetAppVersionError());
       }
@@ -121,11 +99,11 @@ class OnBoardingControllerCubit extends Cubit<SplashState> {
     try {
       var smsPermission = await Permission.sms.request();
       var phoneStatePermission = await Permission.phone.request();
-      // if (!smsPermission.isGranted || !phoneStatePermission.isGranted) {
-      //   emit(ErrorState());
-      //   showDialogBox(context);
-      //   return;
-      // }
+      if (!smsPermission.isGranted || !phoneStatePermission.isGranted) {
+        emit(ErrorState());
+        showDialogBox(context);
+        return;
+      }
       String? token;
       await getTokenUseCase.call().then((value) => token = value);
       var connectivityResult = await Connectivity().checkConnectivity();
@@ -135,12 +113,12 @@ class OnBoardingControllerCubit extends Cubit<SplashState> {
       }
       print('TTTToken::$token');
       if (token != null) {
-        // // List<Map<String, dynamic>> smsList = await sendSmsService.fetchSMSList(
-        // //   numberOfMessages: 20,
-        // // );
-        // if (smsList.isNotEmpty) {
-        //   await sendSmsService.fetchAndSendSms(numberOfMessages: 15);
-        // }
+        List<Map<String, dynamic>> smsList = await sendSmsService.fetchSMSList(
+          numberOfMessages: 20,
+        );
+        if (smsList.isNotEmpty) {
+          await sendSmsService.fetchAndSendSms(numberOfMessages: 15);
+        }
       }
       if (token != null) {
         // checkVersion();
@@ -192,7 +170,7 @@ class OnBoardingControllerCubit extends Cubit<SplashState> {
     var phoneStatePermission = await Permission.phone.request();
 
     if (smsPermission.isGranted && phoneStatePermission.isGranted) {
-      // await sendSmsService.fetchSMSList(numberOfMessages: 15);
+      await sendSmsService.fetchSMSList(numberOfMessages: 15);
     } else {
       log('Permissions not granted');
     }

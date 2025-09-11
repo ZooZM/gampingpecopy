@@ -1,10 +1,5 @@
-
-
-
 import '../../data/model/add_complain_req.dart';
 import '../../data/repo/com_repo_imp.dart';
-import '../../data/repo/complaint_repo.dart';
-
 
 class AddComplaintUseCase {
   final AddComplaintRepo repo;
@@ -14,4 +9,3 @@ class AddComplaintUseCase {
     return await repo.addComplaint(req: model!);
   }
 }
-

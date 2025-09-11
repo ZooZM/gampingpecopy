@@ -1,6 +1,4 @@
-
 import '../../../Bank_accounts_limited_access/data/models/bank_account.dart';
-
 
 import '../../../create_bank_acc/data/model/create_bank_Acc_res.dart';
 
@@ -151,8 +149,7 @@ class StopAccResModel {
       bankId: json['bankId'] as String?,
       vendorId: json['vendorId'] as String?,
       dailyLimit: json['daily_limit'] as int?,
-      limitPercentage:
-      (json['limit_percentage'] as num?)?.toDouble(),
+      limitPercentage: (json['limit_percentage'] as num?)?.toDouble(),
       dailyIncome: json['daily_income'] as int?,
       incomesToday: json['incomes_today'] as int?,
       isActive: json['is_active'] as bool?,
@@ -188,8 +185,6 @@ class StopAccResModel {
   }
 }
 
-
-
 class StatusHistory {
   final String prevStatus;
   final String updatedStatus;
@@ -200,7 +195,8 @@ class StatusHistory {
   final String id;
   final String? remark;
   final String? closingBalance; // Nullable since it's not always present
-  final String? freezeAmount;   // Nullable since it's present in JSON but missing in model
+  final String?
+  freezeAmount; // Nullable since it's present in JSON but missing in model
 
   StatusHistory({
     required this.prevStatus,
@@ -212,7 +208,7 @@ class StatusHistory {
     required this.id,
     this.remark,
     this.closingBalance, // Nullable
-    this.freezeAmount,   // Nullable
+    this.freezeAmount, // Nullable
   });
 
   factory StatusHistory.fromJson(Map<String, dynamic> json) => StatusHistory(
@@ -225,7 +221,8 @@ class StatusHistory {
     id: json["_id"] ?? "",
     remark: json["remark"], // No need for `?? ""` as it's already nullable
     closingBalance: json["closingBalance"] ?? "0", // Provide default if missing
-    freezeAmount: json["freezeAmount"]?.toString(), // Convert null to String safely
+    freezeAmount: json["freezeAmount"]
+        ?.toString(), // Convert null to String safely
   );
 
   Map<String, dynamic> toJson() => {

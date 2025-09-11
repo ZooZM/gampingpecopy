@@ -27,10 +27,7 @@ class CreateBankAccounttCubit extends Cubit<AddBankAccState> {
     required this.getBanksNamesUseCase,
     required this.createAnAgentUseCase,
     required this.getAllAgentUseCase,
-  }) : super(const CreateBankAccInitial()) {
-    // initialize();
-    // getBanksName();
-  }
+  }) : super(const CreateBankAccInitial());
 
   createAnAgent({
     required GlobalKey<FormState> formKey,
@@ -61,7 +58,7 @@ class CreateBankAccounttCubit extends Cubit<AddBankAccState> {
 
       emit(CreateAnAgentLoaded(data));
 
-      // sl<CreateBankAccounttCubit>().close();
+      sl<CreateBankAccounttCubit>().close();
 
       Navigator.pop(context);
     } else {
@@ -69,7 +66,6 @@ class CreateBankAccounttCubit extends Cubit<AddBankAccState> {
       emit(
         CreateAnAgentError(
           paymentMethods: state.paymentMethods,
-          // teams: state.teams,
           selectedRange: state.selectedRange,
         ),
       );
@@ -257,17 +253,6 @@ class CreateBankAccounttCubit extends Cubit<AddBankAccState> {
     updatedMethods[method] = !(updatedMethods[method] ?? false);
     emit(state.copyWith(paymentMethods: updatedMethods));
   }
-
-  /// Toggle team selection
-  // void toggleTeamSelection(String team) {
-  //   final currentTeams = List<String>.from(state.teams!);
-  //   if (currentTeams.contains(team)) {
-  //     currentTeams.remove(team);
-  //   } else {
-  //     currentTeams.add(team);
-  //   }
-  //   emit(state.copyWith(teams: currentTeams));
-  // }
 
   /// Update selected range (e.g., radio button selection)
   void updateSelectedRange(int range) {

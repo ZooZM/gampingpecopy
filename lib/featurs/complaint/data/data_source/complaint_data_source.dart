@@ -15,38 +15,8 @@ class GetComplaintRemoteDataSourceImpl implements GetComplaintRemoteDataSource {
 
   GetComplaintRemoteDataSourceImpl({required this.consumer});
 
-  @override
-  // getComplaints({required GetComplaintReqModel req}) async {
-  //   APiConstants.isRestrictedEndPoint=true;
-  //    try {
-  //     final response = await consumer.post(APiConstants.getComplaints,
-  //         body: req.toMap(),
-  //         formDataIsEnabled: false,
-  //
-  //
-  //
-  //     );
-  //
-  //     final complaintModel = ComplaintModel.fromJson(response);
-  //     final List<Complaint>? list = complaintModel.data;
-  //
-  //     final PaginationApiModel meta = PaginationApiModel.fromJson({
-  //       'total': response['total'],
-  //       'pages': response['pages'],
-  //       'currentPage': response['currentPage'],
-  //       'hasNext': response['currentPage'] < response['pages'],
-  //       'hasPrevious': response['currentPage'] > 1,
-  //     });
-  //
-  //     return DataSuccess((meta, list));
-  //   } catch (e, s) {
-  //     log("### getComplaintsError",
-  //         name: "get complaints error", stackTrace: s);
-  //     throw e;
-  //   }
-  // }
   Future<DataState> getComplaints({required GetComplaintReqModel req}) async {
-  // Future<DataSuccess> getComplaints({required GetComplaintReqModel req}) async {
+    // Future<DataSuccess> getComplaints({required GetComplaintReqModel req}) async {
     APiConstants.isRestrictedEndPoint = true;
     try {
       final response = await consumer.post(
@@ -59,7 +29,10 @@ class GetComplaintRemoteDataSourceImpl implements GetComplaintRemoteDataSource {
       if (response['status'] == 401) {
         log("API Key or API Secret is missing", name: "getComplaints");
         // throw Exception("Unauthorized: API Key or API Secret is missing");
-        return const DataFailedErrorMsg("Unauthorized: API Key or API Secret is missing",[]);
+        return const DataFailedErrorMsg(
+          "Unauthorized: API Key or API Secret is missing",
+          [],
+        );
       }
 
       final complaintModel = ComplaintModel.fromJson(response);
@@ -74,12 +47,8 @@ class GetComplaintRemoteDataSourceImpl implements GetComplaintRemoteDataSource {
       });
 
       return DataSuccess((meta, list));
-    } catch (e, s) {
-      return   DataFailedErrorMsg(e.toString(),[]);
-
-      log("### getComplaintsError", name: "get complaints error", stackTrace: s);
-      throw e;
+    } catch (e) {
+      return DataFailedErrorMsg(e.toString(), []);
     }
   }
-
 }

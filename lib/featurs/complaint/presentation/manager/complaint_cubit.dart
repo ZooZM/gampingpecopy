@@ -7,10 +7,8 @@ import 'package:file_picker/file_picker.dart';
 import '../../../../generated/assets.dart';
 import '../../../../injection_contanier.dart';
 import '../../../../route/paths.dart';
-import '../../../create_bank_acc/data/model/bank_name_model.dart';
 import '../../../search/presentaion/manager/search_screen_cubit.dart';
 import '../../data/model/add_complain_req.dart';
-import '../../data/model/complaint_bank_acc_model.dart';
 import '../../data/model/complaint_model.dart';
 import '../../domain/use_case/add_complain_use_case.dart';
 import '../components/custom_dialoge.dart';
@@ -29,17 +27,14 @@ class AddComplaintCubit extends Cubit<AddComplaintState> {
   final titleFocusNode = FocusNode();
   final detailsFocusNode = FocusNode();
 
-
   final formKey = GlobalKey<FormState>();
-
 
   List<String> selectedFileUrls = [];
 
   Future<void> send(BuildContext context) async {
-    String?
-    selectedItem = context.read<SearchScreenCubit>().selectedItem?.id;
+    String? selectedItem = context.read<SearchScreenCubit>().selectedItem?.id;
 
-    print('selectedItem ${ context.read<SearchScreenCubit>().selectedItem?.id}');
+    print('selectedItem ${context.read<SearchScreenCubit>().selectedItem?.id}');
     if (!formKey.currentState!.validate() || selectedFiles.isEmpty) {
       emit(FormIsNotValid(message: 'Form is not valid'));
       return;
@@ -56,19 +51,18 @@ class AddComplaintCubit extends Cubit<AddComplaintState> {
 
     final res = await useCase?.call(
       model: ComplaintRequest(
-          complaintTitle: titleController.text,
-          complaintDetails: detailsController.text,
-          fileUrls: selectedFileUrls,
-        bankAccountId: selectedItem??'',
+        complaintTitle: titleController.text,
+        complaintDetails: detailsController.text,
+        fileUrls: selectedFileUrls,
+        bankAccountId: selectedItem ?? '',
       ),
     );
 
     res.whenOrNull(
       success: (value) {
-        print('showSuccessDialog $value' );
+        print('showSuccessDialog $value');
 
-        if(value['status']==401){
-
+        if (value['status'] == 401) {
           DialogUtils.showSuccessDialog(
             context,
             onTap: () => Navigator.pop(context),
@@ -78,48 +72,37 @@ class AddComplaintCubit extends Cubit<AddComplaintState> {
             ),
           );
           emit(LoadingButton(isLoading: false));
-          emit(AddComplaintError(value['message']??''));
+          emit(AddComplaintError(value['message'] ?? ''));
+        } else {
+          DialogUtils.showSuccessDialog(
+            context,
+            onTap: () async {
+              selectedItem = null;
+              // 1. Pop all routes until the first route (root)
+              Navigator.popUntil(context, (route) => route.isFirst);
+
+              // 2. Wait for a little while (2 seconds)
+              await Future.delayed(const Duration(milliseconds: 2000));
+
+              Navigator.pushReplacementNamed(
+                context,
+                AppPaths.complaintListScreen,
+              );
+            },
+            child: const SuccessWidget(
+              image: Assets.iconsSuccess,
+              label: 'Complaint Sent Successfully',
+            ),
+          );
+          emit(LoadingButton(isLoading: false));
+          emit(AddComplaintSuccess());
         }
-         else{
-        DialogUtils.showSuccessDialog(
-          context,
-          onTap: () async {
-             selectedItem=null;
-
-            //  await Future.delayed(const Duration(milliseconds: 2000));
-            // Navigator.pushReplacementNamed(
-            //     context, AppPaths.complaintListScreen,
-            //     result: (route) => false);
-
-
-            // sl<SearchScreenCubit>().selectedItem = null;
-
-// 1. Pop all routes until the first route (root)
-            Navigator.popUntil(context, (route) => route.isFirst);
-
-// 2. Wait for a little while (2 seconds)
-            await Future.delayed(const Duration(milliseconds: 2000));
-
-             Navigator.pushReplacementNamed(context, AppPaths.complaintListScreen);
-
-          },
-          child: const SuccessWidget(
-            image: Assets.iconsSuccess,
-            label: 'Complaint Sent Successfully',
-          ),
-        );
-        emit(LoadingButton(isLoading: false));
-        emit(AddComplaintSuccess());
-      }
       },
       error: (error, w) {
         DialogUtils.showSuccessDialog(
           context,
           onTap: () => Navigator.pop(context),
-          child: SuccessWidget(
-            image: Assets.iconsError,
-            label: error,
-          ),
+          child: SuccessWidget(image: Assets.iconsError, label: error),
         );
         emit(LoadingButton(isLoading: false));
         emit(AddComplaintError(error));
@@ -150,8 +133,9 @@ class AddComplaintCubit extends Cubit<AddComplaintState> {
         var response = await http.Client().send(request);
 
         if (response.statusCode == 200) {
-          uploadedFileUrls
-              .add(fileKey); // Store only the file path, not full URL
+          uploadedFileUrls.add(
+            fileKey,
+          ); // Store only the file path, not full URL
         } else {
           emit(FileUploadError("Upload failed: ${response.statusCode}"));
           return;
@@ -167,13 +151,11 @@ class AddComplaintCubit extends Cubit<AddComplaintState> {
     emit(FileUploadSuccess());
     emit(LoadingButton(isLoading: false));
 
-
     selectedFileUrls = uploadedFileUrls;
   }
 
   @override
   Future<void> close() {
-    // TODO: implement close
     selectedFiles.clear();
     selectedFileUrls.clear();
     sl<SearchScreenCubit>().resetState();
@@ -192,8 +174,9 @@ class AddComplaintCubit extends Cubit<AddComplaintState> {
     _isPicking = true;
 
     try {
-      FilePickerResult? result =
-      await FilePicker.platform.pickFiles(allowMultiple: true);
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        allowMultiple: true,
+      );
       if (result != null) {
         selectedFiles.addAll(result.files.map((file) => File(file.path!)));
         emit(FilesSelected(selectedFiles: selectedFiles));
@@ -209,5 +192,4 @@ class AddComplaintCubit extends Cubit<AddComplaintState> {
     selectedFiles.removeAt(index);
     emit(FilesSelected(selectedFiles: selectedFiles));
   }
-
 }
