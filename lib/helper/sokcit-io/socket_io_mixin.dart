@@ -3,6 +3,7 @@
 import 'dart:developer';
 
 import 'package:socket_io_client/socket_io_client.dart' as io;
+
 mixin SocketIoMixin {
   io.Socket? socket;
 
@@ -15,24 +16,17 @@ mixin SocketIoMixin {
   String get tag => _tag;
 
   void logSocket(String msg) {
-    log(
-      msg,
-      name: tag,
-      time: DateTime.now(),
-    );
+    log(msg, name: tag, time: DateTime.now());
   }
 
   void initializeSocket({
     Function()? onConnect,
     Function(io.Socket socket)? onDisconnect,
   }) {
-    this.socket = io.io(
-      serverUrl,
-      <String, dynamic>{
-        'transports': ['websocket'],
-        'autoConnect': false,
-      },
-    );
+    this.socket = io.io(serverUrl, <String, dynamic>{
+      'transports': ['websocket'],
+      'autoConnect': false,
+    });
 
     // Define your event handlers here
     socket?.on('connect', (_) {
@@ -73,14 +67,6 @@ mixin SocketIoMixin {
     }
   }
 
-  // sendMassage(List<dynamic> args) {
-  //   if (isSocketRdy) {
-  //     logSocket("$_tag  sendMassage  $args ");
-  //     this.socket?.send(args);
-  //   }
-  // }
-  // 01118719987
-
   // Disconnect from the Socket?.IO server
   void disconnectSocket() {
     if (isSocketRdy) {
@@ -89,9 +75,7 @@ mixin SocketIoMixin {
       this.socket!.disconnect();
       logSocket(" emit-disconnect $_tag  On :: $serverUrl ");
 
-      this.socket?.emit(
-            "disconnect",
-          );
+      this.socket?.emit("disconnect");
       logSocket("$_tag disconnectSocket On :: $serverUrl ");
 
       this.socket?.destroy();

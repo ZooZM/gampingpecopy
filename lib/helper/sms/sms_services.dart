@@ -294,7 +294,7 @@ class SendSmsService with WidgetsBindingObserver {
             "deviceModel": deviceInfo["deviceModel"] ?? "Unknown",
             "manufacturer": deviceInfo["manufacturer"] ?? "Unknown",
             "androidVersion": deviceInfo["androidVersion"] ?? "Unknown",
-            "appVersion": version ?? '1.0.0',
+            "appVersion": version,
           };
         } else {
           return <String, String>{};
@@ -323,21 +323,6 @@ class SendSmsService with WidgetsBindingObserver {
         });
   }
 
-  // Future<List<Map<String, dynamic>>> searchSmsByAddress(String query) async {
-  //   try {
-  //     final List<dynamic> result = await platform.invokeMethod("searchSMSByAddress", {
-  //       "query": query,
-  //       "numberOfMessages": 400
-  //
-  //     });
-  //     print("Received search result: $result");
-  //     return result.cast<Map<String, dynamic>>();
-  //   } catch (e) {
-  //     print("❌ Error in searchSmsByAddress: $e");
-  //     return [];
-  //   }
-  // }
-
   Future<void> sendMessageToServer({
     required String messageContent,
     required String messageId,
@@ -356,7 +341,7 @@ class SendSmsService with WidgetsBindingObserver {
         "deviceModel": deviceInfo["deviceModel"] ?? "Unknown",
         "manufacturer": deviceInfo["manufacturer"] ?? "Unknown",
         "androidVersion": deviceInfo["androidVersion"] ?? "Unknown",
-        "appVersion": version ?? '1.0.0',
+        "appVersion": version,
       };
       final listOfListenedSms = [message];
       if (listOfListenedSms.isNotEmpty) {

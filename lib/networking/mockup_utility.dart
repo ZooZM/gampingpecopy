@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import 'DioClient.dart';
-
+import 'dioClient.dart';
 
 class MockupUtils {
   static mockPostRequest({
@@ -14,10 +13,7 @@ class MockupUtils {
     String mockedResponse = await rootBundle.loadString(mockResponsePath);
     DioClient.dioAdapter?.onPost(
       requestEndPoint,
-      (request) => request.reply(
-        200,
-        json.decode(mockedResponse),
-      ),
+      (request) => request.reply(200, json.decode(mockedResponse)),
       data: requestData,
     );
   }
@@ -30,14 +26,8 @@ class MockupUtils {
     String mockedResponse = await rootBundle.loadString(mockResponsePath);
     DioClient.dioAdapter?.onGet(
       requestEndPoint,
-          (request) => request.reply(
-        200,
-        json.decode(mockedResponse),
-      ),
+      (request) => request.reply(200, json.decode(mockedResponse)),
       queryParameters: requestData,
     );
   }
-
 }
-
-

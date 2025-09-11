@@ -41,19 +41,16 @@ class CustomButton extends StatelessWidget {
                 padding: EdgeInsets.all(2.sp),
                 // Use ScreenUtil here
                 child: const CupertinoActivityIndicator(color: Colors.blue),
-                // child: CircularProgressIndicator.adaptive(  ),
               )
             : Container(
                 width: width ?? double.infinity,
                 height: height ?? MediaQuery.of(context).size.height * .063,
-                // height:height?? context.height * .063,
                 decoration: BoxDecoration(
                   color:
                       bg ??
                       (isValid!
                           ?
                             // AppColors.green
-                            //
                             Theme.of(context).colorScheme.tertiaryContainer
                           : Theme.of(context).colorScheme.onTertiary),
                   borderRadius: BorderRadius.circular(12.r),
@@ -74,12 +71,7 @@ class CustomButton extends StatelessWidget {
                         text,
                         style:
                             style ??
-                            TextStyle(
-                              color: Colors.white,
-                              // color:
-                              // Theme.of( context).colorScheme.secondary,
-                              fontSize: 16.sp,
-                            ),
+                            TextStyle(color: Colors.white, fontSize: 16.sp),
                       ),
                 ),
               ),

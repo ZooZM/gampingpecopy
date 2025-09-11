@@ -1,8 +1,3 @@
-
-
-
-
-
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -15,7 +10,7 @@ class ConnectivityListener extends StatelessWidget {
   final Widget body;
   final void Function()? onRetry;
 
-  const ConnectivityListener({super.key, required this.body,   this.onRetry});
+  const ConnectivityListener({super.key, required this.body, this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -23,17 +18,18 @@ class ConnectivityListener extends StatelessWidget {
       listener: (context, state) {
         log(state.toString());
         if (state == ConnectivityState.disconnected) {
-          showDialogBox(context ,
-            onRetry: onRetry?? () => context.read<ConnectivityCubit>().retry(),
+          showDialogBox(
+            context,
+            onRetry: onRetry ?? () => context.read<ConnectivityCubit>().retry(),
           );
         }
       },
-      child:   BlocBuilder<ConnectivityCubit, ConnectivityState>(
+      child: BlocBuilder<ConnectivityCubit, ConnectivityState>(
         builder: (context, state) {
           if (state == ConnectivityState.disconnected) {
             return Center(
               child: ElevatedButton(
-                onPressed:() => context.read<ConnectivityCubit>().retry(),
+                onPressed: () => context.read<ConnectivityCubit>().retry(),
                 child: const Text('Retry'),
               ),
             );
@@ -41,6 +37,6 @@ class ConnectivityListener extends StatelessWidget {
           return body;
         },
       ),
-
-    );   }
+    );
+  }
 }

@@ -8,34 +8,26 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
-
-
-
 class NotificationHelper {
   static String? _fcmToken;
   static String? get fcmToken => _fcmToken;
   static Future<void> initialize(
-      FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin) async {
+    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
+  ) async {
     _fcmToken = await FirebaseMessaging.instance.getToken();
     await _requestPermission(flutterLocalNotificationsPlugin);
     log('fcmToken: $_fcmToken', name: 'TAG-FCM');
 
     AndroidInitializationSettings androidInitialize =
-    const AndroidInitializationSettings('notification_icon');
+        const AndroidInitializationSettings('notification_icon');
     var iOSInitialize = const DarwinInitializationSettings();
-    var initializationsSettings =
-    InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
+    var initializationsSettings = InitializationSettings(
+      android: androidInitialize,
+      iOS: iOSInitialize,
+    );
     flutterLocalNotificationsPlugin.initialize(
       initializationsSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
-        // TODO: Route
-        // try{
-        //   if(payload != null && payload.isNotEmpty) {
-        //     Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(payload)));
-        //   }else {
-        //     Get.toNamed(RouteHelper.getNotificationRoute());
-        //   }
-        // }catch (e) {}
         return;
       },
       onDidReceiveBackgroundNotificationResponse: myBackgroundMessageReceiver,
@@ -43,31 +35,28 @@ class NotificationHelper {
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       AndroidInitializationSettings androidInitialize =
-      const AndroidInitializationSettings('notification_icon');
+          const AndroidInitializationSettings('notification_icon');
       var iOSInitialize = const DarwinInitializationSettings();
       var initializationsSettings = InitializationSettings(
-          android: androidInitialize, iOS: iOSInitialize);
+        android: androidInitialize,
+        iOS: iOSInitialize,
+      );
       flutterLocalNotificationsPlugin.initialize(
         initializationsSettings,
         onDidReceiveNotificationResponse:
             (NotificationResponse response) async {
-          // TODO: Route
-          // try{
-          //   if(payload != null && payload.isNotEmpty) {
-          //     Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(payload)));
-          //   }else {
-          //     Get.toNamed(RouteHelper.getNotificationRoute());
-          //   }
-          // }catch (e) {}
-          return;
-        },
+              return;
+            },
         onDidReceiveBackgroundNotificationResponse: myBackgroundMessageReceiver,
       );
 
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
         log('onMessage: ${message.data}', name: 'TAG-FCM');
         NotificationHelper.showNotification(
-            message, flutterLocalNotificationsPlugin, true);
+          message,
+          flutterLocalNotificationsPlugin,
+          true,
+        );
         NotificationHelper.handleRouting(message);
       });
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
@@ -76,42 +65,35 @@ class NotificationHelper {
 
       log('onMessage: ${message.data}', name: 'TAG-FCM');
       NotificationHelper.showNotification(
-          message, flutterLocalNotificationsPlugin, true);
+        message,
+        flutterLocalNotificationsPlugin,
+        true,
+      );
     });
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-
       log('onOpenApp: ${message.data}', name: "TAG-FCM");
-
-
-      // Get.to(() => HomeScreen(), arguments: 2);
-      // Get.find<HomeController>().currentIndex.value=1;
-      // Navigator.of(OneContextcontext).pushReplacementNamed(Routes.HOME);
-// OneContext().pushReplacementNamed(Routes.HOME);
-
-
-
-      // Get.to(Home(cIndex:1));
-      // }
     });
   }
 
   static Future<void> handleRouting(RemoteMessage message) async {
-    if (kDebugMode) {
-
-    }
+    if (kDebugMode) {}
   }
+
   static Future<void> _requestPermission(
-      FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin) async {
+    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
+  ) async {
     if (Platform.isAndroid) {
       await flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin
+          >()
           ?.requestNotificationsPermission();
     }
     if (Platform.isIOS) {
       await flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>()
+            IOSFlutterLocalNotificationsPlugin
+          >()
           ?.requestPermissions();
     }
     await FirebaseMessaging.instance.requestPermission(
@@ -122,36 +104,50 @@ class NotificationHelper {
     );
   }
 
-  static Future<void> showNotification(RemoteMessage message,
-      FlutterLocalNotificationsPlugin fln, bool data) async {
+  static Future<void> showNotification(
+    RemoteMessage message,
+    FlutterLocalNotificationsPlugin fln,
+    bool data,
+  ) async {
     log('showNotification: ${message.notification?.toMap()}', name: 'TAG-FCM');
     String title = message.notification?.title ?? "";
     String body = message.notification?.body ?? "";
     String? orderID = message.data['order_id'];
-    String? image = (message.data['image'] != null &&
-        message.data['image'].isNotEmpty)
+    String? image =
+        (message.data['image'] != null && message.data['image'].isNotEmpty)
         ? message.data['image'].startsWith('http')
-        ? message.data['image']
-        : 'Assets.pngIconsStore'
-    // : '${AppConstants.baseurl}/storage/app/public/notification/${message.data['image']}'
+              ? message.data['image']
+              : 'Assets.pngIconsStore'
+        // : '${AppConstants.baseurl}/storage/app/public/notification/${message.data['image']}'
         : null;
 
     try {
       await showBigPictureNotificationHiddenLargeIcon(
-          title, body, orderID, image, fln);
+        title,
+        body,
+        orderID,
+        image,
+        fln,
+      );
     } catch (e) {
       await showBigPictureNotificationHiddenLargeIcon(
-          title, body, orderID, null, fln);
+        title,
+        body,
+        orderID,
+        null,
+        fln,
+      );
       log('Failed to show notification: ${e.toString()}', name: "TAG-FCM");
     }
   }
 
   static Future<void> showBigPictureNotificationHiddenLargeIcon(
-      String title,
-      String body,
-      String? orderID,
-      String? image,
-      FlutterLocalNotificationsPlugin fln) async {
+    String title,
+    String body,
+    String? orderID,
+    String? image,
+    FlutterLocalNotificationsPlugin fln,
+  ) async {
     String? largeIconPath;
     String? bigPicturePath;
     BigPictureStyleInformation? bigPictureStyleInformation;
@@ -176,26 +172,30 @@ class NotificationHelper {
       );
     }
     final AndroidNotificationDetails androidPlatformChannelSpecifics =
-    AndroidNotificationDetails(
-      '6amTech',
-      '6amTech',
-      priority: Priority.max,
-      importance: Importance.max,
-      playSound: true,
-      largeIcon:
-      largeIconPath != null ? FilePathAndroidBitmap(largeIconPath) : null,
-      styleInformation: largeIconPath != null
-          ? bigPictureStyleInformation
-          : bigTextStyleInformation,
-      sound: const RawResourceAndroidNotificationSound('notification'),
+        AndroidNotificationDetails(
+          '6amTech',
+          '6amTech',
+          priority: Priority.max,
+          importance: Importance.max,
+          playSound: true,
+          largeIcon: largeIconPath != null
+              ? FilePathAndroidBitmap(largeIconPath)
+              : null,
+          styleInformation: largeIconPath != null
+              ? bigPictureStyleInformation
+              : bigTextStyleInformation,
+          sound: const RawResourceAndroidNotificationSound('notification'),
+        );
+    final NotificationDetails platformChannelSpecifics = NotificationDetails(
+      android: androidPlatformChannelSpecifics,
     );
-    final NotificationDetails platformChannelSpecifics =
-    NotificationDetails(android: androidPlatformChannelSpecifics);
     await fln.show(0, title, body, platformChannelSpecifics, payload: orderID);
   }
 
   static Future<String> _downloadAndSaveFile(
-      String url, String fileName) async {
+    String url,
+    String fileName,
+  ) async {
     final Directory directory = await getApplicationDocumentsDirectory();
     final String filePath = '${directory.path}/$fileName';
     final http.Response response = await http.get(Uri.parse(url));
@@ -203,45 +203,14 @@ class NotificationHelper {
     await file.writeAsBytes(response.bodyBytes);
     return filePath;
   }
-
-
-
-// static const platform = MethodChannel(
-//     'com.ajilpay.merchant/notif_on_kill');
-//
-// static Future<void> toggleNotifOnKill(bool value) async {
-//   try {
-//     if (value) {
-//       await platform.invokeMethod(
-//         'setNotificationOnKillService',
-//         {
-//           'title': "Application killed !",
-//           'description': "The application just got killed.",
-//         },
-//       );
-//       print('NotificationOnKillService set with success');
-//     } else {
-//       await platform.invokeMethod('stopNotificationOnKillService');
-//       print('NotificationOnKillService stopped with success');
-//     }
-//   } catch (e) {
-//     print('NotificationOnKillService error: $e');
-//   }
-// }
 }
 
 Future<dynamic> myBackgroundMessageHandler(RemoteMessage remoteMessage) async {
   log('onBackground: ${remoteMessage.data}', name: "TAG-FCM");
-  // var iOSInitialize = new IOSInitializationSettings();
-  // var initializationsSettings = new InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
-  // flutterLocalNotificationsPlugin.initialize(initializationsSettings);
-  // NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, true);
 }
 
 Future<dynamic> myBackgroundMessageReceiver(
-    NotificationResponse response) async {
+  NotificationResponse response,
+) async {
   log('onBackgroundClicked: ${response.payload}', name: 'TAG-FCM');
 }
-
-
-

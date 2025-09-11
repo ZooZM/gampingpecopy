@@ -1,12 +1,3 @@
-// part of 'localization_cubit.dart';
-//
-// @freezed
-// class LocalizationState with _$LocalizationState {
-//   const factory LocalizationState.initial() = _Initial;
-//   const factory LocalizationState.getCurrent() = _GetCurrent;
-//   const factory LocalizationState.toAr() = _ToAr;
-//   const factory LocalizationState.toEn() = _ToEn;
-// }
 import 'package:equatable/equatable.dart';
 
 enum LocalizationStatus { initial, getCurrent, toAr, toEn }
@@ -19,11 +10,15 @@ class LocalizationState extends Equatable {
   @override
   List<Object> get props => [status];
 
-  factory LocalizationState.initial() => const LocalizationState(LocalizationStatus.initial);
+  factory LocalizationState.initial() =>
+      const LocalizationState(LocalizationStatus.initial);
 
-  factory LocalizationState.getCurrent() => const LocalizationState(LocalizationStatus.getCurrent);
+  factory LocalizationState.getCurrent() =>
+      const LocalizationState(LocalizationStatus.getCurrent);
 
-  factory LocalizationState.toAr() => const LocalizationState(LocalizationStatus.toAr);
+  factory LocalizationState.toAr() =>
+      const LocalizationState(LocalizationStatus.toAr);
 
-  factory LocalizationState.toEn() => const LocalizationState(LocalizationStatus.toEn);
+  factory LocalizationState.toEn() =>
+      const LocalizationState(LocalizationStatus.toEn);
 }

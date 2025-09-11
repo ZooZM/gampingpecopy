@@ -1,7 +1,6 @@
-
 import 'package:dio/dio.dart';
 
-abstract class DataState<T>  {
+abstract class DataState<T> {
   final T? data;
   final DioException? error;
   final String? errorMsg;
@@ -27,12 +26,11 @@ class DataSuccess<T> extends DataState<T> {
 }
 
 class DataFailed<T> extends DataState<T> {
-
-
-  const DataFailed(DioException error, T data) : super(error: error,data: data);
+  const DataFailed(DioException error, T data)
+    : super(error: error, data: data);
 }
 
 class DataFailedErrorMsg<T> extends DataState<T> {
-
-  const DataFailedErrorMsg(String error,T? data) : super(errorMsg: error,data: data);
+  const DataFailedErrorMsg(String error, T? data)
+    : super(errorMsg: error, data: data);
 }

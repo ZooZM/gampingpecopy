@@ -53,7 +53,7 @@ import 'featurs/onboarding/controller/cubit/on_boarding_controller_cubit.dart';
 import 'bases/base_use_cases/app_version_use_case.dart';
 import 'helper/connectivity.dart';
 import 'localization/cubit/localization_cubit.dart';
-import 'networking/DioClient.dart';
+import 'networking/dioClient.dart';
 import 'networking/api_service.dart';
 import 'networking/network_service.dart';
 
@@ -93,10 +93,6 @@ Future<void> init() async {
   );
 
   ///cubit
-
-  // sl.registerLazySingleton<CreateBankAccCubit>(
-  //   () => CreateBankAccCubit(AccountsInitial()),
-  // );
 
   sl.registerLazySingleton<LoginCubit>(
     () => LoginCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()),

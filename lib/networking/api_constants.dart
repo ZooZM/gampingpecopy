@@ -2,13 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-
-enum ENVIRONMENT {
-  DEV,
-  QC,
-  PROD,
-  MOCKUP,
-}
+enum ENVIRONMENT { DEV, QC, PROD, MOCKUP }
 
 var xx;
 
@@ -36,15 +30,9 @@ func() {
 }
 
 class APiConstants {
-
-
-
   static const BASE_DEV_URL = "https://api.payz365.com/";
   static const BASE_ZEAL_URL = "https://api.zealappayments.com/";
   static const BASE_PAYMENT_CIRCLE_URL = "https://api.paymentcircles.com/";
-
-
-
 
   static String get getENVUrl {
     switch (environment) {
@@ -56,8 +44,6 @@ class APiConstants {
         return BASE_ZEAL_URL;
       case ENVIRONMENT.MOCKUP:
         enableMockUp = true;
-        return BASE_DEV_URL;
-      default:
         return BASE_DEV_URL;
     }
   }
@@ -80,7 +66,8 @@ class APiConstants {
   static const String banks = "bank";
   static const String createAgent = "auth/register-agent";
   static const String getAllAgents = "vendors/agents";
-  static const String fetchPendingTransactions = "transactions/pending-transactions";
+  static const String fetchPendingTransactions =
+      "transactions/pending-transactions";
   static const String updatePendingTransaction = "transactions/pending";
   static const String findByVendorOrAgent =
       'bank-accounts/find-by-vendor-or-agent';
@@ -100,23 +87,22 @@ class APiConstants {
   ///Stop
   static const String bankAccounts = "bank-accounts/";
   static const String getAllVersion = "mobile-app/get-all-versions";
+
   ///chat
 
-   // static const transaction = "transactions";
-   static const transactionDeposit = "transactions/deposit";
-   static const transaction = "transactions";
-   static const payOutTransaction  = "payout/transactions/withdraw";
-   // static const payOutTransaction  = "payout/transactions/create";
-   static const updateByOrderIdOrTxnId  = "transactions/update-by-orderid-or-txnid";
-   static const checkDepositStatus  = "transactions/status";
-   static const checkWithdrawStatus  = "payout/transactions/status";
-   static const postChatMessage  = "chat-bot-history";
-
+  // static const transaction = "transactions";
+  static const transactionDeposit = "transactions/deposit";
+  static const transaction = "transactions";
+  static const payOutTransaction = "payout/transactions/withdraw";
+  // static const payOutTransaction  = "payout/transactions/create";
+  static const updateByOrderIdOrTxnId =
+      "transactions/update-by-orderid-or-txnid";
+  static const checkDepositStatus = "transactions/status";
+  static const checkWithdrawStatus = "payout/transactions/status";
+  static const postChatMessage = "chat-bot-history";
 
   static String addComplaint = "complaint";
   static String getComplaints = "complaint/all";
 
-  static String getOneSearch =  'bank-accounts/find-all-by-vendor';
-
-
+  static String getOneSearch = 'bank-accounts/find-all-by-vendor';
 }

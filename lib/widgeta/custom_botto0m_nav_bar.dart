@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
-
   CustomBottomNavBar({
     super.key,
 
@@ -18,13 +17,10 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return AnimatedBottomNavigationBar.builder(
       itemCount: bottomNavBarData.length,
       tabBuilder: (int index, bool isActive) {
-        final color = isActive
-            ? Theme.of(context).primaryColor
-            :  Colors.grey;
+        final color = isActive ? Theme.of(context).primaryColor : Colors.grey;
         return Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -39,10 +35,7 @@ class CustomBottomNavBar extends StatelessWidget {
             SizedBox(height: 4.h),
             Text(
               bottomNavBarData[index]['label'],
-              style: TextStyle(
-                color: color,
-                fontSize: 12.sp,
-              ),
+              style: TextStyle(color: color, fontSize: 12.sp),
             ),
           ],
         );
@@ -54,7 +47,4 @@ class CustomBottomNavBar extends StatelessWidget {
       onTap: onTap!,
     );
   }
-// }
-//
-// }
 }

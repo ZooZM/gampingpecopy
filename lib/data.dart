@@ -3,17 +3,12 @@ import 'package:gamingpe/featurs/accounts/presentation/pages/accounts_screen.dar
 import 'package:gamingpe/featurs/home/presentation/widgets/home_upper_widget.dart';
 import 'package:gamingpe/featurs/profile/data/model/options_list_model.dart';
 import 'package:gamingpe/localization/change_language.dart';
-// import 'featurs/accounts/presentaion/pages/accounts_screen.dart';
-// import 'featurs/homeScreen/presentaion/pages/home_screen.dart';
-// import 'featurs/profile/data/model/options_list_model.dart';
 import 'generated/assets.dart';
 import 'generated/locale_keys.g.dart';
 
 //
 final List bodyScreens = [
-  // Container(),
   const HomeUpperWidget(),
-  // // const ChatPage(),
   const AccountsScreen(),
   // const ReportsScreen(),
 ];
@@ -55,7 +50,6 @@ List<OptionsListModel> listOfOptions = [
   const OptionsListModel(
     text: 'Sign Out',
     color: Color(0xff000000),
-    // color: Color(0xff000000),
     icon: Icons.logout_sharp,
     amount: ' ',
   ),

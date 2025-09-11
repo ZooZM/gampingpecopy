@@ -14,20 +14,6 @@ import 'package:gamingpe/featurs/create_bank_acc/data/model/get_all_agents_model
 import 'package:gamingpe/featurs/onboarding/model/app_version_res.dart';
 import 'package:gamingpe/featurs/profile/data/model/create_agent_res.dart';
 import 'package:gamingpe/featurs/sms_screen/data/model/sms_res_model.dart';
-// import '../featurs/Bank_accounts_limited_access/data/models/bank_account.dart';
-// import '../featurs/accounts/data/models/find_by_vendor_model.dart';
-// import '../featurs/accounts/data/models/stop_acc_res_model.dart';
-// import '../featurs/accounts/presentaion/domain/model/stop_req_model.dart';
-// import '../featurs/auth/domain/entities/user_entity.dart';
-// import '../featurs/complaint/data/model/add_complain_req.dart';
-// import '../featurs/complaint/data/model/complaint_bank_acc_model.dart';
-// import '../featurs/create_bank_acc/data/model/bank_name_model.dart';
-// import '../featurs/create_bank_acc/data/model/craete_bank_acc_req.dart';
-// import '../featurs/create_bank_acc/data/model/create_bank_Acc_res.dart';
-// import '../featurs/create_bank_acc/data/model/get_all_agents_model.dart';
-// import '../featurs/onboarding/model/app_version_res.dart';
-// import '../featurs/profile/data/model/create_agent_res.dart';
-// import '../featurs/sms_screen/data/model/sms_res_model.dart';
 import 'api_constants.dart';
 import 'network_service.dart';
 import 'network_state.dart';
@@ -362,7 +348,7 @@ class ApiService {
         return StopAccResModel.fromJson(json);
         // return GetFindByVendorOrAgentModel.fromJson(json);
       },
-      endpoint: APiConstants.bankAccounts + createBankAccountReq.bankId! ?? '',
+      endpoint: APiConstants.bankAccounts + createBankAccountReq.bankId!,
       isFormData: false,
       data: {"qrsList": List<dynamic>.from(createBankAccountReq.qrList ?? [])},
       isMockupRequest: false,

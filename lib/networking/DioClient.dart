@@ -128,33 +128,6 @@ class DioClient {
     );
   }
 
-  // Future<Response> postRequest({
-  //   required String endpoint,
-  //   required Map<String, dynamic> data,
-  //   Map<String, dynamic>? queryParams,
-  //   String? mockupResponsePath,
-  //   bool? isFormData,
-  // }) async {
-  //   if (APiConstants.enableMockUp) {
-  //     final developerCubit = sl.get<DeveloperCubit>();
-  //     _dio!.httpClientAdapter = IOHttpClientAdapter();
-  //     if (!developerCubit.isEndpointSelected(endpoint)) {
-  //       dioAdapter = DioAdapter(dio: _dio!);
-  //       MockupUtils.mockPostRequest(
-  //         mockResponsePath: mockupResponsePath!,
-  //         requestEndPoint: endpoint,
-  //         requestData: data,
-  //       );
-  //     }
-  //   }
-  //
-  //   return await _dio!.post(
-  //     endpoint,
-  //     data: isFormData == true ? FormData.fromMap(data) : data,
-  //     queryParameters: queryParams,
-  //   );
-  // }
-
   Future<Response> putRequest({
     required String endpoint,
     required dynamic data,
@@ -179,17 +152,4 @@ class DioClient {
     (dioClient.httpClientAdapter as IOHttpClientAdapter).validateCertificate =
         (X509Certificate? cert, String? host, int? port) => true;
   }
-
-  //
-  // Future<Response> putRequest({
-  //   required String endpoint,
-  //   required Map<String, dynamic> data,
-  //   Map<String, dynamic>? queryParams,
-  // }) async {
-  //   return await _dio!.put(
-  //     endpoint,
-  //     data: data,
-  //     queryParameters: queryParams,
-  //   );
-  // }
 }
